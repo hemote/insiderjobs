@@ -14,6 +14,7 @@
   --sans:'DM Sans',sans-serif; --display:'DM Serif Display',serif; --mono:'DM Mono',monospace;
   --r:20px; --r-sm:12px; --r-lg:28px;
   --dcm:#111110; --ecm:#1b3a5c; --ma:#3d1a1a;
+  --coverage:#1f3d2e; --syndicate:#33264a; --st:#4a3512;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:var(--bg);color:var(--black);font-family:var(--sans);font-size:15px;line-height:1.6;}
@@ -45,6 +46,12 @@ body{background:var(--bg);color:var(--black);font-family:var(--sans);font-size:1
 .card-dcm .card-top{background:var(--dcm);}
 .card-ecm .card-top{background:var(--ecm);}
 .card-ma  .card-top{background:var(--ma);}
+.card-coverage .card-top,.card-coverage .start-btn{background:var(--coverage);}
+.card-coverage .start-btn{color:#fff;}
+.card-syndicate .card-top,.card-syndicate .start-btn{background:var(--syndicate);}
+.card-syndicate .start-btn{color:#fff;}
+.card-st .card-top,.card-st .start-btn{background:var(--st);}
+.card-st .start-btn{color:#fff;}
 
 .card-abbr{font-family:var(--display);font-size:54px;color:rgba(255,255,255,.12);line-height:1;margin-bottom:14px;}
 .card-title{font-family:var(--display);font-size:26px;color:#fff;margin-bottom:6px;}
@@ -115,7 +122,7 @@ body{background:var(--bg);color:var(--black);font-family:var(--sans);font-size:1
 .ctx-bullets li strong{color:var(--dark);}
 
 /* ── INSTRUCTION ── */
-.instruction{margin:0 52px 24px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r);padding:16px 22px;display:flex;gap:14px;align-items:flex-start;}
+.instruction{margin:24px 52px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r);padding:16px 22px;display:flex;gap:14px;align-items:flex-start;}
 .instruction p{font-size:13px;color:var(--mid);line-height:1.6;}
 .instruction p strong{color:var(--dark);}
 
@@ -207,6 +214,18 @@ body{background:var(--bg);color:var(--black);font-family:var(--sans);font-size:1
 .act-btn.primary{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.26);color:#fff;}
 .act-btn.secondary{background:transparent;border:1.5px solid rgba(255,255,255,.12);color:rgba(255,255,255,.5);}
 .act-btn:hover{opacity:.82;}
+
+/* ── CTA Y PIE ── */
+.cta{margin:0 52px 48px;background:var(--white);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:32px;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;}
+.scoring .cta{margin:24px 0 0;}
+.cta-h{font-family:var(--display);font-size:26px;font-weight:400;line-height:1.2;margin-bottom:6px;}
+.cta-p{font-size:14px;color:var(--mid);max-width:560px;}
+.cta-a{background:var(--black);text-decoration:none;}
+.hub-foot{padding:0 52px 40px;font-size:12px;color:var(--mid);}
+.score-msg{font-size:15px;color:rgba(255,255,255,.75);max-width:460px;margin:-10px auto 32px;}
+.score-note{font-size:12px;color:var(--mid);margin-top:14px;}
+@media(max-width:900px){.cta{margin-left:24px;margin-right:24px;}.hub-foot{padding-left:24px;padding-right:24px;}}
+@media(max-width:700px){.instruction{margin-left:20px;margin-right:20px;}.scoring{padding-left:20px;padding-right:20px;}.score-top,.score-bottom{padding-left:24px;padding-right:24px;}.case-nav-label{display:none;}.case-prog{flex-wrap:wrap;}}
 </style>
 </head>
 <body>
@@ -220,19 +239,31 @@ body{background:var(--bg);color:var(--black);font-family:var(--sans);font-size:1
   <div class="hub-hero">
     <div class="hub-eye">Simulador de entrevistas · Analyst Training</div>
     <h1 class="hub-h1">Investment<br>Banking<br><em>Case Studies</em></h1>
-    <p class="hub-desc">Tres casos prácticos de múltiple choice. Razona cada bloque, obtén tu puntuación y descubre tu nivel de seniority.</p>
-    <div class="hub-meta">20 preguntas · 5 bloques · 25 minutos · feedback explicado</div>
+    <p class="hub-desc">¿Qué puesto tendrías hoy en un banco de inversión? Seis casos, uno por equipo. Corriges cada bloque con la explicación de cada respuesta y al final ves tu nota y tu nivel.</p>
+    <div class="hub-meta">6 casos · 20 preguntas y 25 minutos por caso · respuestas explicadas</div>
   </div>
   <div class="hub-grid">
+    <div class="case-card card-ma" onclick="openCase('ma')">
+      <div class="card-top">
+        <div class="card-abbr">M&amp;A</div>
+        <div class="card-title">Mergers &amp; Acquisitions</div>
+        <div class="card-sub">AquaGroup compra FuentePura</div>
+      </div>
+      <div class="card-bottom">
+        <div class="card-badges"><span class="card-badge">20 preguntas</span><span class="card-badge">5 bloques</span><span class="card-badge">25 min</span></div>
+        <p class="card-desc">Asesoras al comprador de una empresa de aguas valorada en 1.200 M€.</p>
+        <button class="start-btn">Iniciar caso →</button>
+      </div>
+    </div>
     <div class="case-card card-dcm" onclick="openCase('dcm')">
       <div class="card-top">
         <div class="card-abbr">DCM</div>
         <div class="card-title">Debt Capital Markets</div>
-        <div class="card-sub">SolarVentas S.A. · Senior Secured Bond €400m</div>
+        <div class="card-sub">El primer bono de Costa Eólica</div>
       </div>
       <div class="card-bottom">
         <div class="card-badges"><span class="card-badge">20 preguntas</span><span class="card-badge">5 bloques</span><span class="card-badge">25 min</span></div>
-        <p class="card-desc">Analiza la emisión de un bono senior secured para una empresa de generación solar. Cubre leverage, pricing, covenants, análisis downside y recomendación final al comité.</p>
+        <p class="card-desc">Preparas un bono high yield de 350 M€ para una empresa de parques eólicos.</p>
         <button class="start-btn">Iniciar caso →</button>
       </div>
     </div>
@@ -240,27 +271,53 @@ body{background:var(--bg);color:var(--black);font-family:var(--sans);font-size:1
       <div class="card-top">
         <div class="card-abbr">ECM</div>
         <div class="card-title">Equity Capital Markets</div>
-        <div class="card-sub">TechRail S.A. · IPO €300m</div>
+        <div class="card-sub">La salida a bolsa de TechRail</div>
       </div>
       <div class="card-bottom">
         <div class="card-badges"><span class="card-badge">20 preguntas</span><span class="card-badge">5 bloques</span><span class="card-badge">25 min</span></div>
-        <p class="card-desc">Estructura la salida a bolsa de una empresa europea de software industrial. Cubre valoración, estructura de oferta, dilución, condiciones de mercado y recomendación final.</p>
+        <p class="card-desc">Preparas la OPV de una empresa de software ferroviario.</p>
         <button class="start-btn">Iniciar caso →</button>
       </div>
     </div>
-    <div class="case-card card-ma" onclick="openCase('ma')">
+    <div class="case-card card-coverage" onclick="openCase('coverage')">
       <div class="card-top">
-        <div class="card-abbr">M&A</div>
-        <div class="card-title">Mergers & Acquisitions</div>
-        <div class="card-sub">AquaGroup / FuentePura · €1.2bn</div>
+        <div class="card-abbr">COV</div>
+        <div class="card-title">Client Coverage</div>
+        <div class="card-sub">Tu primera reunión con Grupo Nervión</div>
       </div>
       <div class="card-bottom">
         <div class="card-badges"><span class="card-badge">20 preguntas</span><span class="card-badge">5 bloques</span><span class="card-badge">25 min</span></div>
-        <p class="card-desc">Asesora al comprador en la adquisición de un líder en infraestructuras de agua. Cubre valoración, sinergias, financiación, due diligence y negociación del precio.</p>
+        <p class="card-desc">Cubres a un grupo industrial cotizado que vale menos que sus rivales.</p>
+        <button class="start-btn">Iniciar caso →</button>
+      </div>
+    </div>
+    <div class="case-card card-syndicate" onclick="openCase('syndicate')">
+      <div class="card-top">
+        <div class="card-abbr">SYN</div>
+        <div class="card-title">Syndicate</div>
+        <div class="card-sub">Un bono de 500 M€ en una mañana</div>
+      </div>
+      <div class="card-bottom">
+        <div class="card-badges"><span class="card-badge">20 preguntas</span><span class="card-badge">5 bloques</span><span class="card-badge">25 min</span></div>
+        <p class="card-desc">Llevas el libro de Red Cantábrica, con rating A−, y decides precio y reparto.</p>
+        <button class="start-btn">Iniciar caso →</button>
+      </div>
+    </div>
+    <div class="case-card card-st" onclick="openCase('st')">
+      <div class="card-top">
+        <div class="card-abbr">S&amp;T</div>
+        <div class="card-title">Sales &amp; Trading</div>
+        <div class="card-sub">Un día en la mesa</div>
+      </div>
+      <div class="card-bottom">
+        <div class="card-badges"><span class="card-badge">20 preguntas</span><span class="card-badge">5 bloques</span><span class="card-badge">25 min</span></div>
+        <p class="card-desc">Un cliente te vende 10 M€ de un bono y tienes que gestionar el riesgo.</p>
         <button class="start-btn">Iniciar caso →</button>
       </div>
     </div>
   </div>
+  <section class="cta"><div><h2 class="cta-h">De 0 a Banca de Inversión</h2><p class="cta-p">Tres mentorías 1:1, cinco sesiones formativas, entrevistas con profesionales de cada área y casos corregidos a mano. Seis semanas, diez plazas.</p></div><a class="submit-btn cta-a" href="https://cal.com/hector-mohedano" target="_blank" rel="noopener">Ver plazas →</a></section>
+  <footer class="hub-foot">Casos ficticios con fines formativos. No son asesoramiento de inversión. Tus respuestas no salen de tu navegador.</footer>
 </div>
 
 <!-- ═══ CASE SCREEN ═══ -->
@@ -288,301 +345,1968 @@ body{background:var(--bg);color:var(--black);font-family:var(--sans);font-size:1
    CASES DATA
 ═══════════════════════════════════════ */
 const CASES = {
-
-/* ──────────────── DCM ──────────────── */
-dcm:{
-  id:'dcm', label:'DCM · SolarVentas S.A.',
-  title:'SolarVentas S.A.', subtitle:'Senior Secured Bond €400m',
-  eyebrow:'Caso Práctico · Debt Capital Markets',
-  desc:'SolarVentas S.A. es una empresa europea de generación de energía solar con 1.2 GW de capacidad instalada. Sus ingresos están respaldados en un 80% por contratos de compra de energía a largo plazo (PPAs) con grandes utilities, lo que le confiere flujos de caja predecibles. El 20% restante cotiza a precio spot sin cobertura. La compañía quiere emitir un bono senior secured de €400m: €310m para refinanciar deuda existente y €90m para financiar la construcción de nuevas plantas en mercados europeos adyacentes. No tiene rating público. Eres el analista DCM encargado de estructurar la operación y presentar la recomendación al comité.',
-  statVal:'€400m', statSub:'Senior Secured · 8Y Bullet', statLabel:'Tamaño emisión',
-  badges:['Sin rating público','Bullet · 8 años','Senior Secured','Sector renovable'],
-  accent:'#111110',
-  kpis:[
-    {l:'LTM EBITDA',v:'€52m'},{l:'EBITDA 2024E',v:'€74m'},
-    {l:'EBITDA 2025E',v:'€88m'},{l:'Deuda neta post',v:'€370m'},
-    {l:'Comps YTW',v:'6.75–7.25%'},{l:'Spread Euribor',v:'~380 bps'},
+ "ma": {
+  "id": "ma",
+  "label": "M&amp;A · AquaGroup compra FuentePura",
+  "title": "AquaGroup compra FuentePura",
+  "subtitle": "Valoración, financiación y negociación",
+  "eyebrow": "Caso práctico · Mergers &amp; Acquisitions",
+  "desc": "FuentePura lleva el agua a ciudades medianas. No es dueña de las redes: las gestiona con concesiones de los ayuntamientos, que vencen entre 9 y 28 años. Los ingresos son estables, porque la gente abre el grifo haya crisis o no. A cambio, la tarifa la fija un contrato y cada concesión que termina hay que volver a ganarla.",
+  "statVal": "1.200 M€",
+  "statSub": "M&amp;A · Lado comprador",
+  "statLabel": "EV ofertado",
+  "badges": [
+   "Lado comprador",
+   "Agua · Concesiones",
+   "Caja y deuda",
+   "Rating BBB"
   ],
-  context:[
-    {title:'Uso de los fondos',desc:'La emisión de €400m tiene dos finalidades. La primera y más urgente es refinanciar la deuda existente (€310m), que incluye financiación de proyectos a nivel de activo y una línea revolving corporativa. La segunda es financiar el CapEx de expansión (€90m) para construir nuevas plantas solares en mercados europeos donde ya opera la compañía.',
-     items:['€310m — refinanciación de deuda existente y línea revolving','€90m — construcción de nuevas plantas en mercados adyacentes','Estructura bullet: sin amortización periódica, libera caja operativa para inversión','El bono de 8 años da visibilidad de coste fijo hasta 2032']},
-    {title:'Riesgos principales',desc:'El deal presenta cuatro riesgos que los inversores analizarán con detalle en el roadshow y que condicionan tanto el covenant package como el precio de emisión.',
-     items:['Leverage LTM elevado (7.1x) — la tesis depende de que el EBITDA crezca según forecast','Precio spot no hedgeado — el 20% de la generación sin PPA introduce volatilidad de EBITDA','Ausencia de rating — universo inversor más estrecho y prima de riesgo adicional vs. comps','Riesgo de construcción — el CapEx de €90m en nuevas plantas debe ejecutarse según plan y presupuesto']},
+  "accent": "#3d1a1a",
+  "kpis": [
+   {
+    "l": "Precio ofrecido (EV)",
+    "v": "1.200 M€"
+   },
+   {
+    "l": "EBITDA de FuentePura",
+    "v": "95 M€"
+   },
+   {
+    "l": "Deuda neta de FuentePura",
+    "v": "380 M€"
+   },
+   {
+    "l": "EBITDA de AquaGroup",
+    "v": "340 M€"
+   },
+   {
+    "l": "Deuda neta de AquaGroup",
+    "v": "920 M€"
+   },
+   {
+    "l": "Sinergias anuales",
+    "v": "18 M€"
+   },
+   {
+    "l": "Coste de integración",
+    "v": "27 M€"
+   },
+   {
+    "l": "Comisiones",
+    "v": "20 M€"
+   }
   ],
-  blocks:[
-    {tag:'Crédito · Apalancamiento',title:'Leverage y Cobertura',qs:[
-      {q:'SolarVentas tiene EBITDA LTM de €52m y deuda neta post-emisión de €370m. ¿Cuál es el Net Debt / EBITDA LTM?',
-       opts:['5.2x','6.0x','4.8x','7.1x'],correct:3,
-       fb:'€370m ÷ €52m = 7.1x. Es elevado en términos absolutos, pero el mercado de infraestructuras renovables tolera leverages altos cuando los flujos están respaldados por PPAs a largo plazo. La clave está en el forward: si el EBITDA crece según el forecast, llegamos a 5.0x en 2024E y 4.2x en 2025E — un rango ya confortable para un senior secured de este perfil.'},
-      {q:'Asumiendo un coste de deuda del 7.0% sobre €400m de nominal, ¿cuánto paga el emisor en intereses anuales?',
-       opts:['€22m','€28m','€35m','€40m'],correct:1,
-       fb:'€400m × 7.0% = €28m de intereses anuales. Este es el punto de partida para calcular el ICR (Interest Coverage Ratio = EBITDA ÷ Intereses). Con EBITDA LTM de €52m, el ICR es 1.9x — peligrosamente cerca del covenant floor habitual de 2.0x en HY europeo.'},
-      {q:'Con EBITDA LTM de €52m e intereses de €28m, ¿cuál es el ICR y qué implica para el covenant?',
-       opts:['1.9x — en el límite del floor estándar de 2.0x','2.6x — dentro del rango confortable','3.1x — sin riesgo de covenant breach','0.9x — el emisor no puede cubrir intereses'],correct:0,
-       fb:'ICR = €52m ÷ €28m = 1.9x. En HY europeo el floor de ICR suele fijarse en 2.0x. Estamos 10bps por debajo en base LTM. Esto significa que el análisis de covenants debe apoyarse en el EBITDA 2024E (ICR 2.6x), y que el covenant debe fijarse con suficiente headroom para no incurrir en breach si el EBITDA decepciona ligeramente.'},
-      {q:'¿Qué rango de leverage Net Debt/EBITDA tolera el mercado en deuda senior secured de renovables con PPA?',
-       opts:['2x–4x — muy conservador','5.5x–6.0x — dado que los flujos con PPA son predecibles','Más de 8x — el sector siempre paga prima','1x–2x — solo se acepta deuda mínima en utilities'],correct:1,
-       fb:'5.5x–6.0x es el rango de referencia para senior secured de renovables con PPA en Europa. La predecibilidad de flujos permite mayor leverage que en negocios cíclicos. El LTM de 7.1x supera ese rango, pero el caso de inversión se construye sobre el forward — si el management ejecuta el plan, estaremos dentro del rango en 12–18 meses.'},
-    ]},
-    {tag:'Mercado · Pricing',title:'Precio y Estructura de Call',qs:[
-      {q:'Los comps cotizan al 6.75%–7.25% YTW. SolarVentas no tiene rating. ¿Qué prima adicional aplicarías al precio de emisión?',
-       opts:['Sin prima — el activo con PPAs es equivalente a los comps','10–15 bps — prima mínima de liquidez','25–50 bps — prima estándar por ausencia de rating','Más de 100 bps — el mercado lo rechazará'],correct:2,
-       fb:'25–50 bps es la prima de mercado para issuers sin rating vs. comps equivalentes con rating. No es una penalización por riesgo crediticio — ese ya está en el spread de los comps — sino por el hecho de que el universo inversor sin rating es más estrecho. Precio de emisión recomendado: 7.25%–7.50% YTW. Si el libro se cubre >3x en el roadshow, hay flexibilidad para comprimir hasta el extremo inferior.'},
-      {q:'¿Qué call structure es estándar para un High Yield bond europeo de 8 años?',
-       opts:['Callable at par desde el primer día','Non-call 4 (NC4) con Make-Whole Call durante los primeros 4 años','Non-call 2 (NC2) — habitual en IG','Non-call 6 (NC6) — protección máxima al inversor'],correct:1,
-       fb:'NC4 es el estándar en HY europeo para bonos de 7–8 años. Durante los primeros 4 años, el emisor puede prepagar pero solo mediante un Make-Whole Call (típicamente T+50bps sobre el bund de referencia), lo que lo hace muy caro. A partir del año 4, el emisor puede llamar el bono a precio de mercado decreciente: 103.5% → 102% → 101% → par. Esta estructura da certeza de retorno al inversor en los años iniciales y flexibilidad de refinanciación al emisor cuando los tipos bajen.'},
-      {q:'¿Qué inversor muy probablemente NO participará en el libro si SolarVentas no tiene rating formal?',
-       opts:['Fondos de pensiones con mandato de rating mínimo investment grade','High Yield funds europeos con mandato de crédito especulativo','Fondos ESG de infraestructura renovable','Gestoras de crédito alternativo como Ares o Barings'],correct:0,
-       fb:'Los fondos de pensiones con mandato IG requieren rating mínimo BBB- o equivalente para invertir. Sin rating, SolarVentas queda automáticamente excluida de este universo — que es uno de los mayores compradores de deuda en Europa. Esto reduce la demanda potencial y justifica la prima de 25–50bps sobre comps. Obtener un rating antes del lanzamiento (aunque sea BB-) abriría parcialmente ese universo.'},
-      {q:'¿Cuál es el principal beneficio cuantificable de obtener un rating antes de lanzar la emisión?',
-       opts:['Garantiza que el libro se cubrirá mínimo 3x','Elimina el riesgo de covenant breach durante la vida del bono','Permite emitir sin ningún tipo de garantía sobre activos','Amplía el universo inversor y puede reducir el coste de la deuda en 30–50 bps'],correct:3,
-       fb:'Un rating — aunque sea B+ o BB- — amplía el universo inversor a CLOs, gestoras con restricciones de rating mínimo y fondos que actualmente no pueden invertir. Más demanda en el libro genera mayor poder de negociación en el precio final. El ahorro estimado es 30–50bps anuales — sobre €400m supone €1.2m–€2m de ahorro en intereses cada año. Es la acción con mayor ROI antes del lanzamiento.'},
-    ]},
-    {tag:'Legal · Documentación',title:'Covenant Package',qs:[
-      {q:'Dado un leverage LTM de 7.1x y un 2024E de 5.0x, ¿qué nivel de covenant de Net Leverage recomendarías?',
-       opts:['≤4.0x desde el inicio','≤5.5x con step-down a 4.5x en año 2','≤7.5x fijo durante toda la vida del bono','≤6.0x fijo, igual al LTM redondeado'],correct:1,
-       fb:'5.5x da headroom real al emisor en el escenario base 2024E (5.0x) sin que el covenant parezca cosmético a los inversores. El step-down a 4.5x en el año 2 refleja la mejora de crédito esperada y exige disciplina creciente. Un covenant de 7.5x no ofrece ninguna protección efectiva; uno de 4.0x generaría un breach casi inmediato en base LTM.'},
-      {q:'¿Qué distingue a un "incurrence covenant" de un "maintenance covenant" en el mercado de bonos HY?',
-       opts:['Son sinónimos — funcionan exactamente igual','El maintenance se testa de forma periódica; el incurrence solo se activa cuando el emisor quiere hacer algo nuevo','El incurrence se testa trimestralmente; el maintenance solo al vencimiento','Los maintenance son exclusivos del mercado de préstamos bancarios'],correct:1,
-       fb:'Esta distinción es fundamental en DCM. Los maintenance covenants (habituales en préstamos) se testean trimestralmente: si el leverage sube aunque el emisor no haya hecho nada nuevo, hay breach. Los incurrence covenants (estándar en HY bonds) solo se activan cuando el emisor quiere incurrir en una acción: nueva deuda, pago de dividendo, adquisición. Si el emisor no hace nada, no hay breach aunque el leverage suba temporalmente. Esto da mucha más flexibilidad operativa en momentos de estrés.'},
-      {q:'¿Cuál es el objeto de los "Restricted Payments" covenants en un bono HY?',
-       opts:['Limitar el CapEx que puede hacer el emisor durante la vida del bono','Prohibir al emisor contratar nueva deuda senior secured','Restringir el pago de dividendos, recompras de acciones y préstamos a la matriz cuando el crédito está bajo presión','Limitar los pagos a proveedores que superen un cierto importe'],correct:2,
-       fb:'Los Restricted Payments covenants protegen a los bonistas asegurando que la caja del emisor no salga hacia los accionistas cuando el crédito está bajo presión. Típicamente se activan si el leverage supera un umbral: por ejemplo, "sin pago de dividendos si Net Leverage > 4.5x". Esto alinea los intereses del emisor y los bonistas — si el EBITDA cae y el leverage sube, la caja se preserva en el negocio en lugar de distribuirse.'},
-      {q:'¿Cuál es el propósito de segregar los €90m de CapEx de expansión en una cuenta restringida?',
-       opts:['Obtener mejores condiciones fiscales en el país de construcción','Evitar que el regulador bancario compute esos fondos como deuda del emisor','Permitir al emisor invertir esa liquidez en instrumentos de corto plazo mientras no la necesita','Garantizar que los fondos solo se usan para el propósito declarado en el prospecto, protegiéndose de un uso alternativo'],correct:3,
-       fb:'La cuenta restringida (escrow o cuenta de proyecto) es una protección estructural estándar cuando parte del uso de fondos está vinculado a un proyecto en desarrollo. Garantiza a los bonistas que los €90m captados para construir nuevas plantas no van a ser usados para otros fines — pagar dividendos, cubrir pérdidas operativas, hacer adquisiciones. La disposición de los fondos queda condicionada a que el proyecto avance según plan, algo que el banco agente monitoriza.'},
-    ]},
-    {tag:'Riesgo · Escenarios',title:'Análisis Downside',qs:[
-      {q:'En el downside, EBITDA 2024E cae a €59m (–20%). Con deuda de €370m y covenant ≤5.5x, ¿qué ocurre?',
-       opts:['No hay breach — el leverage de 6.3x está dentro del rango histórico','No aplica — los covenants HY solo se testean al pagar dividendos','Hay breach solo del ICR, no del leverage','Sí hay breach — 6.3x supera el covenant de 5.5x y activa el proceso de waiver'],correct:3,
-       fb:'€370m ÷ €59m = 6.3x > 5.5x. El covenant de leverage se rompe. Esto activa el proceso de waiver — el emisor debe obtener el consentimiento del 75% de bonistas para obtener una dispensa temporal del covenant. En paralelo, el ICR en el downside sería €59m ÷ €28m = 2.1x — sobrevive por apenas 10bps sobre el floor de 2.0x. La conclusión: el covenant de leverage es el riesgo principal en el downside, no el ICR.'},
-      {q:'¿Cuál es el riesgo estructural más relevante de una estructura bullet a 8 años?',
-       opts:['La tasa fija encarece el coste vs. un préstamo flotante','El bullet impide al emisor realizar nuevas inversiones durante la vida del bono','Todo el principal vence en un único pago en 2032, concentrando el riesgo de refinanciación en un solo momento','No hay riesgo estructural — el bullet es siempre preferible'],correct:2,
-       fb:'El bullet maximiza la caja disponible para el emisor durante los 8 años (sin amortizaciones periódicas), pero concentra el riesgo: en 2032 hay que refinanciar €400m de golpe en las condiciones de mercado que existan entonces. Si los tipos han subido 200bps o el perfil crediticio del emisor ha empeorado, el coste será materialmente superior. El mitigante natural es que el EBITDA crezca hasta €100m+, lo que mejoraría el perfil de crédito y facilitaría la refinanciación a mejores condiciones.'},
-      {q:'El 20% de la generación cotiza a precio spot sin cobertura. ¿Cuál es el mitigante más directo para este riesgo?',
-       opts:['Ampliar la capacidad instalada con nuevas plantas para diluir la exposición','Reducir el CapEx de expansión y usar esa caja para crear una reserva de liquidez','Contratar swaps de precio de energía o PPAs adicionales para cubrir esa exposición','Emitir el bono con un cupón flotante ligado al precio de la energía'],correct:2,
-       fb:'Los hedges de precio de energía — swaps financieros o nuevos PPAs — transforman el 20% de ingresos variables en ingresos predecibles. El impacto en la tesis de crédito es directo: reduce la volatilidad del EBITDA, mejora la visibilidad del ICR y hace el caso más robusto en el roadshow. Los inversores HY de infraestructura lo pedirán activamente. Junto con la obtención de un rating, es la acción previa al lanzamiento con mayor impacto en el coste final de la deuda.'},
-      {q:'¿Por qué es importante el análisis de "covenant headroom" en el roadshow de un HY bond?',
-       opts:['Porque determina el cupón máximo que el emisor puede pagar legalmente','Porque el regulador exige publicar el headroom en el prospecto','Porque el headroom determina el rating que asignarán las agencias','Porque los inversores quieren ver que el emisor tiene margen para absorber desviaciones de EBITDA sin incurrir en breach'],correct:3,
-       fb:'El covenant headroom es la distancia entre el ratio real del emisor y el nivel del covenant. Un headroom amplio (por ejemplo, 1.5x por encima del límite de leverage) transmite confianza a los inversores de que el emisor puede absorber una desaceleración sin entrar en proceso de waiver. Un headroom estrecho — como el ICR LTM de 1.9x aquí — es un punto de presión que puede traducirse en demanda de mayor yield o covenant más estricto.'},
-    ]},
-    {tag:'Síntesis · Decisión',title:'Veredicto Final DCM',qs:[
-      {q:'¿Cuál es el argumento central para presentar al comité de DCM a favor de financiar este bono?',
-       opts:['La cartera de PPAs genera flujos predecibles y el bid ESG del sector amplía la base inversora — ambos factores hacen el deal colocable','El leverage LTM de 7.1x está dentro del rango de confort del mercado HY general','La empresa tiene rating investment grade, lo que garantiza el acceso al mercado','El bono bullet elimina cualquier riesgo de refinanciación en el horizonte visible'],correct:0,
-       fb:'El argumento central tiene dos pilares. Primero: los PPAs convierten el perfil crediticio de empresa industrial con leverage alto a infraestructura con flujos contractuales — y esa distinción es la que justifica el múltiplo de deuda. Segundo: el bid ESG del sector solar amplía el universo inversor a gestoras de sostenibilidad que de otro modo no comprarían HY. Juntos hacen el deal colocable. La recomendación al comité: lanzar a 7.25%–7.50% con covenant de leverage de 5.5x y step-down a 4.5x en año 2.'},
-      {q:'¿En qué escenario preferirías recomendar un Term Loan B (TLB) frente al bono HY para SolarVentas?',
-       opts:['Cuando el emisor quiere certeza de coste fijo hasta el vencimiento','Cuando el sector tiene un bid ESG muy fuerte que favorece bonos públicos','Cuando el emisor anticipa vender activos o refinanciar en 2–3 años y quiere máxima flexibilidad de salida','Cuando el emisor tiene rating IG y quiere la base inversora más amplia posible'],correct:2,
-       fb:'El TLB tiene tasa flotante y un prepago mucho más económico (típicamente a 101 o par, vs. el costoso Make-Whole Call del bono en los primeros 4 años). Si el emisor anticipa vender activos, hacer una IPO o refinanciar en 2–3 años, el coste de salida del TLB es materialmente inferior. La desventaja: con tipos flotantes, el coste sube si el Euribor sube. Para SolarVentas, que quiere estabilidad de coste y no tiene eventos corporativos inminentes, el bono es la mejor opción.'},
-      {q:'¿Cuál es la secuencia lógica para fijar el precio en el lanzamiento de un bono HY?',
-       opts:['Fijar el precio antes del roadshow para dar certeza a los inversores','Dejar que el mercado fije el precio según la cotización de los comps el día del lanzamiento','Publicar price guidance al inicio del roadshow, construir el libro de órdenes y ajustar el precio final según la demanda','El emisor fija el precio unilateralmente basándose en su modelo financiero'],correct:2,
-       fb:'El proceso estándar: (1) se publica price guidance al inicio del roadshow (por ejemplo "area 7.50%" o rango "7.25%–7.50%"), (2) los inversores mandan órdenes durante 1–2 días, (3) el banco consolida el libro y evalúa la demanda a cada nivel de precio, (4) si el libro está bien cubierto, se comprime el precio hacia el extremo inferior. El tamaño del libro (2x, 3x, 4x covered) determina el poder de negociación del emisor en el precio final.'},
-      {q:'¿Cuál sería el rango de precio de emisión recomendado para SolarVentas dado el rango de comps de 6.75%–7.25%?',
-       opts:['6.25%–6.50% — agresivo para maximizar el interés del mercado','6.75% — en el extremo inferior de comps, sin prima por ausencia de rating','7.25%–7.50% — prima de 25–50 bps sobre comps por ausencia de rating','7.50%–8.00% — prima excesiva que señalaría falta de demanda'],correct:2,
-       fb:'7.25%–7.50% refleja la prima correcta por ausencia de rating. Por debajo de 7.25% requeriría un libro muy sobredemandado (>4x) o la obtención de un rating previo. Por encima de 7.50% señalaría escasez de demanda y debilitaría la percepción del deal en el mercado secundario. La recomendación al comité: lanzar con price guidance en el rango 7.25%–7.50%, con flex de 25bps hacia abajo si el libro se cubre >3x en las primeras horas del roadshow.'},
-    ]},
+  "context": [
+   {
+    "title": "La operación",
+    "desc": "AquaGroup, un competidor que cotiza en bolsa, ofrece 1.200 M€ por toda la empresa, deuda incluida. AquaGroup gana 340 M€ de EBITDA, debe 920 M€ y tiene rating BBB, que quiere conservar. Calcula que juntar las dos compañías ahorraría 18 M€ al año, aunque integrarlas costaría 27 M€. Pagará con caja y deuda nueva.",
+    "items": []
+   },
+   {
+    "title": "Quién está en la mesa",
+    "desc": "Vende un fondo que lleva siete años dentro y quiere cerrar pronto. En el consejo de AquaGroup no hay acuerdo: el consejero delegado quiere la compra y la directora financiera teme por el rating. Y no sois los únicos que miran la empresa.",
+    "items": []
+   },
+   {
+    "title": "Tu encargo",
+    "desc": "Eres analista en el banco que asesora a AquaGroup. El jueves hay consejo. Tienes que explicar cuánto vale FuentePura, cómo se paga y hasta qué precio merece la pena llegar. Tu director te ha dicho una sola cosa: «No me traigas un número. Tráeme un motivo».",
+    "items": [
+     "Se compra el 100% de FuentePura.",
+     "Su deuda se cancela el día del cierre.",
+     "Las sinergias todavía no están en el EBITDA."
+    ]
+   }
+  ],
+  "blocks": [
+   {
+    "tag": "Bloque 1 de 5",
+    "title": "Valoración",
+    "qs": [
+     {
+      "q": "¿A qué múltiplo de EV/EBITDA se compra FuentePura?",
+      "opts": [
+       "12,6x",
+       "14,2x",
+       "16,6x",
+       "8,6x"
+      ],
+      "correct": 0,
+      "fb": "1.200 / 95 = 12,6x. Si te sale 8,6x has usado el valor de las acciones en lugar del EV. Si te sale 16,6x has sumado la deuda dos veces."
+     },
+     {
+      "q": "¿Cuánto reciben los accionistas de FuentePura?",
+      "opts": [
+       "1.200 M€",
+       "440 M€",
+       "820 M€",
+       "1.580 M€"
+      ],
+      "correct": 2,
+      "fb": "Valor de las acciones = EV menos deuda neta: 1.200 − 380 = 820 M€. La deuda se paga antes que a los accionistas."
+     },
+     {
+      "q": "¿Qué método debería pesar más en una empresa de concesiones?",
+      "opts": [
+       "Valor contable de la red",
+       "PER de utilities cotizadas",
+       "Múltiplo de ventas del sector",
+       "DCF concesión a concesión"
+      ],
+      "correct": 3,
+      "fb": "Cada concesión tiene fecha de fin, tarifa e inversiones propias. Un DCF recoge eso. Los múltiplos sirven para contrastar, pero tratan igual un contrato de 9 años y uno de 28."
+     },
+     {
+      "q": "Un DCF usa un coste de capital del 6% y el mercado pasa a exigir un 7%. ¿Qué pasa con el valor?",
+      "opts": [
+       "Baja solo si la empresa tiene deuda",
+       "Baja, sobre todo por los flujos lejanos",
+       "No cambia: los flujos son los mismos",
+       "Sube, porque los flujos rinden más"
+      ],
+      "correct": 1,
+      "fb": "Descuentas los mismos flujos a un tipo mayor, así que hoy valen menos. Cuanto más lejos están, más lo notan. Una concesión de 28 años sufre más que una de 9."
+     }
+    ]
+   },
+   {
+    "tag": "Bloque 2 de 5",
+    "title": "Sinergias",
+    "qs": [
+     {
+      "q": "¿Qué múltiplo pagas si cuentas todas las sinergias?",
+      "opts": [
+       "12,6x",
+       "10,6x",
+       "11,2x",
+       "9,4x"
+      ],
+      "correct": 1,
+      "fb": "1.200 / (95 + 18) = 10,6x. Úsalo como referencia, no como argumento único: las sinergias aún no existen."
+     },
+     {
+      "q": "Las sinergias son perpetuas, el impuesto es del 25% y descuentas al 9%. ¿Cuánto valen tras restar la integración?",
+      "opts": [
+       "173 M€",
+       "200 M€",
+       "150 M€",
+       "123 M€"
+      ],
+      "correct": 3,
+      "fb": "18 × (1 − 25%) = 13,5 M€ al año. 13,5 / 9% = 150 M€. Menos 27 M€ de integración: 123 M€. Los 200 M€ salen de olvidar los impuestos."
+     },
+     {
+      "q": "¿Qué sinergia defenderías con más seguridad ante el consejo?",
+      "opts": [
+       "Ganar más concursos municipales",
+       "Unificar compras y servicios centrales",
+       "Subir tarifas tras la integración",
+       "Vender servicios nuevos a clientes"
+      ],
+      "correct": 1,
+      "fb": "Los costes duplicados dependen de ti y se pueden medir. Los ingresos dependen de clientes, concursos o reguladores."
+     },
+     {
+      "q": "Las sinergias tardan tres años en llegar, en vez de uno. ¿Qué haces con su valor?",
+      "opts": [
+       "Lo elimino por completo",
+       "Lo mantengo: son perpetuas",
+       "Lo rebajo por el retraso",
+       "Lo subo por prudencia"
+      ],
+      "correct": 2,
+      "fb": "El dinero que llega más tarde vale menos. No desaparece, pero hay que descontar los años de espera. El retraso es uno de los errores más comunes al vender sinergias."
+     }
+    ]
+   },
+   {
+    "tag": "Bloque 3 de 5",
+    "title": "Financiación",
+    "qs": [
+     {
+      "q": "¿Cuánto dinero hace falta el día del cierre?",
+      "opts": [
+       "840 M€",
+       "1.200 M€",
+       "1.247 M€",
+       "1.220 M€"
+      ],
+      "correct": 3,
+      "fb": "820 a los accionistas + 380 de deuda refinanciada + 20 de comisiones = 1.220 M€. La integración (27 M€) se gasta después."
+     },
+     {
+      "q": "¿Cuál es la deuda neta / EBITDA del grupo tras el cierre, sin sinergias?",
+      "opts": [
+       "4,7x",
+       "2,7x",
+       "4,9x",
+       "3,6x"
+      ],
+      "correct": 2,
+      "fb": "(920 + 1.220) / (340 + 95) = 2.140 / 435 = 4,9x. Pagar con caja también sube la deuda neta. Con sinergias bajaría a 4,7x."
+     },
+     {
+      "q": "La agencia avisa de que por encima de 4,5x baja el rating. ¿Cuánto capital haría falta?",
+      "opts": [
+       "Unos 183 M€",
+       "Unos 95 M€",
+       "Unos 640 M€",
+       "Unos 400 M€"
+      ],
+      "correct": 0,
+      "fb": "Deuda máxima: 4,5 × 435 = 1.957,5 M€. Sobran 2.140 − 1.957,5 = 182,5 M€, que habría que cubrir con capital o ventas de activos."
+     },
+     {
+      "q": "Imagina que financias con deuda al 5% todo el dinero necesario el día del cierre. Con un impuesto del 25%, ¿cuánto baja el beneficio neto por los intereses?",
+      "opts": [
+       "61 M€",
+       "76 M€",
+       "46 M€",
+       "15 M€"
+      ],
+      "correct": 2,
+      "fb": "1.220 × 5% = 61 M€ de intereses. × (1 − 25%) = 45,75 M€. Los intereses reducen impuestos, por eso el golpe al beneficio es menor que lo que pagas."
+     }
+    ]
+   },
+   {
+    "tag": "Bloque 4 de 5",
+    "title": "Revisión y contrato",
+    "qs": [
+     {
+      "q": "¿Qué revisarías antes que nada en la due diligence?",
+      "opts": [
+       "Cláusulas de cambio de control",
+       "Antigüedad media de la plantilla",
+       "Marca y presencia en internet",
+       "Contratos de alquiler de oficinas"
+      ],
+      "correct": 0,
+      "fb": "Si un ayuntamiento puede rescindir la concesión cuando cambia el dueño, puedes comprar una empresa sin ingresos."
+     },
+     {
+      "q": "¿Qué caracteriza a un precio cerrado con «locked box»?",
+      "opts": [
+       "Se paga según resultados futuros",
+       "Se fija con un balance pasado",
+       "Se ajusta con el balance del cierre",
+       "Se decide tras una subasta final"
+      ],
+      "correct": 1,
+      "fb": "En locked box el precio sale de un balance ya conocido y se protege contra salidas de caja. El ajuste al cierre es el sistema de completion accounts."
+     },
+     {
+      "q": "Tras la compra se amortizan intangibles por 25 M€ al año. ¿Qué baja?",
+      "opts": [
+       "La deuda neta del grupo",
+       "El EBITDA y el flujo de caja",
+       "Solo los ingresos declarados",
+       "El EBIT y el beneficio neto"
+      ],
+      "correct": 3,
+      "fb": "El EBITDA está antes de amortizaciones, así que no cambia. Bajan el EBIT y el beneficio. Es un gasto contable: no sale caja."
+     },
+     {
+      "q": "Encuentras un litigio abierto que nadie sabe cuánto costará. ¿Qué pides en el contrato?",
+      "opts": [
+       "Un cambio de consejeros",
+       "Un informe de un perito externo",
+       "Una indemnización específica",
+       "Una carta de disculpa del vendedor"
+      ],
+      "correct": 2,
+      "fb": "La indemnización específica hace que el vendedor pague si ese riesgo conocido se materializa. Las garantías generales suelen dejar fuera lo que ya sabías al firmar."
+     }
+    ]
+   },
+   {
+    "tag": "Bloque 5 de 5",
+    "title": "Recomendación",
+    "qs": [
+     {
+      "q": "Tu DCF sin sinergias da 1.100 M€. ¿Cuál es el EV máximo sin destruir valor?",
+      "opts": [
+       "1.100 M€",
+       "1.223 M€",
+       "1.250 M€",
+       "1.316 M€"
+      ],
+      "correct": 1,
+      "fb": "1.100 + 123 de sinergias netas = 1.223 M€. A ese precio regalas todas las sinergias al vendedor. A 1.200 M€ te quedas solo con 23 M€."
+     },
+     {
+      "q": "Un rival ofrece 1.300 M€. ¿Qué recomiendas?",
+      "opts": [
+       "Subir a 1.310 M€ en efectivo",
+       "Igualar pagando en acciones",
+       "Igualar y pedir exclusividad",
+       "No igualar la oferta"
+      ],
+      "correct": 3,
+      "fb": "1.300 supera tu máximo de 1.223 M€. Pagar en acciones cambia la forma, no el valor que entregas. Saber retirarse es parte del trabajo."
+     },
+     {
+      "q": "El EBIT de FuentePura es 60 M€. ¿Qué ROIC da la compra con sinergias, sobre todo el dinero puesto el día del cierre?",
+      "opts": [
+       "4,8%",
+       "3,7%",
+       "7,8%",
+       "6,4%"
+      ],
+      "correct": 0,
+      "fb": "(60 + 18) × (1 − 25%) = 58,5 M€. 58,5 / 1.220 = 4,8%. Si el coste de capital es 6,5%, los primeros años quedan por debajo y todo depende del crecimiento."
+     },
+     {
+      "q": "El consejo te pregunta cuál es el mayor riesgo de la compra. ¿Qué respondes?",
+      "opts": [
+       "Que no se renueven las concesiones",
+       "Que se retrase el informe anual",
+       "Que suba el precio de las oficinas",
+       "Que cueste unir las dos marcas"
+      ],
+      "correct": 0,
+      "fb": "Vencen entre 9 y 28 años. Si no se renuevan, esos ingresos se acaban. Por eso conviene valorar cada una hasta su fecha y no suponer que duran para siempre."
+     }
+    ]
+   }
   ]
-},
-
-/* ──────────────── ECM ──────────────── */
-ecm:{
-  id:'ecm', label:'ECM · TechRail S.A.',
-  title:'TechRail S.A.', subtitle:'IPO · €300m · Mercado Continuo',
-  eyebrow:'Caso Práctico · Equity Capital Markets',
-  desc:'TechRail S.A. es una empresa europea de software SaaS para la gestión de operaciones ferroviarias, con presencia en 14 países. Su plataforma procesa datos de flotas, mantenimiento predictivo y control de tráfico en tiempo real. Revenue 2024E: €110m (+32% YoY). EBITDA 2024E: €38m (margen 35%). Deuda neta: €80m. Quiere captar €300m en total a través de su IPO: €180m de capital nuevo (primary) para crecer e invertir en I+D, y €120m de venta de acciones existentes de los fundadores (secondary). Flotación objetivo: ~25%. Eres el analista ECM encargado de estructurar la operación.',
-  statVal:'€300m', statSub:'IPO · Flotación ~25%', statLabel:'Tamaño oferta',
-  badges:['SaaS · Software','Crecimiento +32%','Flotación ~25%','14 países europeos'],
-  accent:'#1b3a5c',
-  kpis:[
-    {l:'Revenue 2024E',v:'€110m'},{l:'EBITDA 2024E',v:'€38m'},
-    {l:'Margen EBITDA',v:'35%'},{l:'Crecimiento YoY',v:'+32%'},
-    {l:'Primary',v:'€180m'},{l:'Secondary',v:'€120m'},
+ },
+ "dcm": {
+  "id": "dcm",
+  "label": "DCM · El primer bono de Costa Eólica",
+  "title": "El primer bono de Costa Eólica",
+  "subtitle": "Ratios, precio y condiciones",
+  "eyebrow": "Caso práctico · Debt Capital Markets",
+  "desc": "Costa Eólica tiene parques eólicos en el Atlántico. Vende una parte de la electricidad con contratos a largo plazo y el resto a precio de mercado. Gana 70 M€ de EBITDA, pero hay años de mucho viento y años flojos. Hasta hoy siempre se ha financiado con bancos y no tiene rating.",
+  "statVal": "350 M€",
+  "statSub": "High yield · 7 años",
+  "statLabel": "Tamaño emisión",
+  "badges": [
+   "Primera emisión",
+   "Sin rating",
+   "High yield",
+   "Energía eólica"
   ],
-  context:[
-    {title:'Estructura de la oferta',desc:'La oferta de €300m se divide en dos tramos con naturalezas completamente distintas. Entender esta diferencia es clave para el análisis de ECM.',
-     items:['€180m primary — capital nuevo que entra en la caja de TechRail para financiar expansión geográfica, I+D y posibles adquisiciones','€120m secondary — venta de acciones existentes de los fundadores; ese dinero va directamente a ellos, no a la compañía','Flotación del ~25% — el 75% del capital queda en manos de los accionistas originales, sujeto al lock-up de 180 días','El secondary representa el 40% del deal total, un nivel que el mercado monitoriza con atención']},
-    {title:'Riesgos principales',desc:'Cuatro riesgos que el equipo de ECM debe anticipar y preparar para el roadshow con inversores institucionales.',
-     items:['Valoración a premium — cotizar a ~33x EV/EBITDA implica que el mercado cree en el crecimiento sostenido; cualquier decepción puede generar una caída severa','Tramo secondary elevado — el 40% de venta de fundadores puede percibirse como falta de convicción si no se argumenta correctamente','Liquidez de mercado — cotizar en un mercado de tamaño medio limita el acceso a ciertos fondos internacionales vs. plazas de mayor liquidez','Concentración de clientes — si pocos operadores ferroviarios suponen >50% del revenue, el riesgo de contraparte es relevante']},
+  "accent": "#111110",
+  "kpis": [
+   {
+    "l": "Emisión",
+    "v": "350 M€"
+   },
+   {
+    "l": "Plazo",
+    "v": "7 años, sin call 3"
+   },
+   {
+    "l": "Cupón",
+    "v": "6,50%"
+   },
+   {
+    "l": "EBITDA",
+    "v": "70 M€"
+   },
+   {
+    "l": "Caja antes de emitir",
+    "v": "5 M€"
+   },
+   {
+    "l": "Refinanciación",
+    "v": "310 M€"
+   },
+   {
+    "l": "Gastos",
+    "v": "10 M€"
+   },
+   {
+    "l": "Mid-swap a 7 años",
+    "v": "2,50%"
+   }
   ],
-  blocks:[
-    {tag:'Valoración · Múltiplos',title:'Valoración del Emisor',qs:[
-      {q:'TechRail tiene EBITDA 2024E de €38m. Los comps de software industrial cotizan a 18x–24x EV/EBITDA. ¿Cuál es el rango de EV implícito?',
-       opts:['€380m–€500m','€684m–€912m','€500m–€700m','€1.0bn–€1.3bn'],correct:1,
-       fb:'€38m × 18x = €684m; €38m × 24x = €912m. Este es el EV de referencia antes de comparar con el precio del IPO. Para obtener el equity value, restamos la deuda neta: EV – €80m = €604m–€832m de equity value en el rango de comps. La oferta de €300m al 25% implica un market cap de €1.2bn — que sitúa el EV en ~€1.28bn, en el extremo alto del rango. El premium se justifica (o no) con el crecimiento diferencial del 32%.'},
-      {q:'TechRail capta €300m con una flotación del 25%. ¿Cuál es el market cap implícito de la compañía?',
-       opts:['€750m','€1.05bn','€1.5bn','€1.2bn'],correct:3,
-       fb:'€300m representa el 25% del capital. Por tanto, el 100% vale €300m ÷ 0.25 = €1.2bn. Este es el market cap de referencia para el precio por acción. El EV resultante es €1.2bn + €80m de deuda neta = €1.28bn, lo que implica un múltiplo de ~33x EV/EBITDA 2024E — por encima del rango de comps de 18x–24x. El roadshow debe justificar ese premium con el perfil de crecimiento y la recurrencia de ingresos.'},
-      {q:'Además del EV/EBITDA, ¿qué múltiplo es más relevante para valorar un negocio SaaS de alto crecimiento?',
-       opts:['EV/Revenue o EV/ARR — captura el valor del crecimiento cuando el margen aún se está expandiendo','P/Book — el valor contable es más estable que el EBITDA','P/E — el estándar en mercados de renta variable para cualquier sector','EV/CapEx — mide la eficiencia del capital en negocios intensivos en inversión'],correct:0,
-       fb:'Para SaaS de alto crecimiento, el EV/Revenue (o EV/ARR si el modelo es principalmente recurrente) captura mejor el valor que el EBITDA. La razón: cuando una empresa crece al 30%+ e invierte agresivamente en ventas e I+D, el EBITDA está artificialmente comprimido. Los inversores pagan por el revenue futuro, no por el EBITDA de hoy. TechRail a €110m de revenue y EV de ~€1.28bn cotizaría a ~11.6x EV/Revenue — alto, pero dentro del rango para SaaS de calidad con crecimiento >30%.'},
-      {q:'¿Cuál es la diferencia clave entre el "primary" y el "secondary" en la estructura de un IPO?',
-       opts:['El primary tiene un precio de emisión diferente al secondary','El primary es capital nuevo que entra en la caja de la compañía; el secondary es venta de acciones existentes cuyos fondos van al vendedor','El primary es exclusivo para institucionales; el secondary para minoristas','El primary cotiza en el mercado primario; el secondary en el mercado secundario'],correct:1,
-       fb:'Esta distinción es fundamental en ECM. El primary (€180m) entra en la caja de TechRail — es financiación real para el crecimiento. El secondary (€120m) va directamente a los fundadores que venden sus acciones existentes — no genera ningún cash en la compañía. El mercado monitoriza el tamaño del secondary: si es muy grande respecto al total, puede percibirse como una señal de que los insiders confían menos en el upside futuro que en la valoración actual.'},
-    ]},
-    {tag:'Estructura · Oferta',title:'Mecánica del IPO',qs:[
-      {q:'¿Qué es el "greenshoe" u "overallotment option" y cuál es su función principal?',
-       opts:['Un bono adicional que el emisor entrega a los bancos como compensación por el riesgo','Una opción del emisor para ampliar el tamaño del IPO si el libro está sobredemandado','Una opción que permite a los bancos vender hasta un 15% más de acciones para estabilizar el precio en el aftermarket','Un mecanismo de descuento para inversores minoristas'],correct:2,
-       fb:'El greenshoe permite a los bancos colocadores vender hasta un 15% más de acciones que el tamaño oficial de la oferta. Si el precio sube post-IPO, ejercen la opción (compran las acciones adicionales al precio del IPO y las entregan a inversores). Si el precio cae, compran acciones en el mercado secundario al precio de mercado para sostenerlo, creando demanda artificial de soporte. Es el principal mecanismo de estabilización del precio en las primeras semanas de cotización.'},
-      {q:'¿Cuál es el lock-up period estándar para los fundadores y directivos en un IPO europeo?',
-       opts:['30 días — suficiente para que el mercado procese el deal','90 días — estándar en mercados de renta variable europeos','180 días — estándar en IPOs europeos para accionistas significativos','365 días — obligatorio por normativa europea para fundadores'],correct:2,
-       fb:'180 días (6 meses) es el lock-up estándar para accionistas significativos y directivos en IPOs europeos. Durante ese período, no pueden vender ni cubrir acciones. Es una señal de alineación: los insiders se comprometen con la historia de inversión durante los primeros 6 meses críticos. Cuando el tramo secondary es grande (como en este caso), el mercado presta especial atención al lock-up — cuanto más largo, mejor percibido.'},
-      {q:'Si el libro de órdenes está "3x covered" al precio de referencia, ¿qué implica para el pricing?',
-       opts:['Que hay demanda por 3 veces el tamaño de la oferta — el emisor tiene poder de negociación para comprimir el precio','Que el deal se ha llenado solo un 33% — hay que bajar el precio','Que el precio subirá automáticamente un 3% respecto al rango indicativo','Que hay exactamente 3 inversores confirmados con órdenes vinculantes'],correct:0,
-       fb:'Un libro 3x covered significa que los inversores han pedido acciones por €900m (3 × €300m). Con tanta demanda, el banco puede fijar el precio en el extremo alto del rango o incluso por encima — maximizando los ingresos para el emisor y los vendedores. También da la oportunidad de seleccionar la base accionarial: se priorizan fondos de largo plazo (3+ años de holding previsto) sobre hedge funds que pueden rotar rápido y presionar el precio en el aftermarket.'},
-      {q:'¿Cuál es el mayor riesgo de valoración para TechRail en su IPO a ~33x EV/EBITDA?',
-       opts:['Que el múltiplo sea inferior al de los comps y los inversores vean poco valor relativo','Que el precio ya incorpore todo el crecimiento futuro — si los resultados decepcionen, la corrección puede ser severa','Que el regulador bursátil considere el múltiplo demasiado alto y rechace el prospecto','Que los fundadores no quieran vender a ese precio y bloqueen el deal'],correct:1,
-       fb:'El riesgo de "priced to perfection" es el mayor peligro en IPOs de alto crecimiento. A 33x EV/EBITDA, el precio implica que TechRail crecerá al 25%+ durante 3–4 años más y seguirá expandiendo márgenes. Si en el primer trimestre post-IPO el crecimiento se modera o el margen se contrae, el mercado puede re-rating drásticamente — caídas del 30–50% son frecuentes. La recomendación: fijar un precio "con upside" (5–10% de subida esperada el primer día) en lugar de maximizar el precio de emisión.'},
-    ]},
-    {tag:'Dilución · Accionistas',title:'Accionistas y Dilución',qs:[
-      {q:'¿Qué métrica refleja mejor la dilución que sufre un accionista existente en un IPO con tramo primary?',
-       opts:['El EV/Revenue al precio de IPO','El P/E ratio al precio de oferta','El porcentaje de acciones nuevas emitidas sobre el total de acciones post-emisión','El margen EBITDA post-IPO ajustado por las comisiones bancarias'],correct:2,
-       fb:'Dilución = acciones nuevas emitidas (primary) ÷ total de acciones post-emisión. Si el primary representa el 15% del capital total post-IPO, todos los accionistas existentes se diluyen exactamente un 15% — su porcentaje de participación se reduce en esa proporción. Esto no es negativo si el capital que entra aumenta el valor de la compañía, pero es un dato que los accionistas pre-IPO negocian con el banco al fijar el tamaño del primary vs. el secondary.'},
-      {q:'El tramo secondary de €120m (40% del deal) puede percibirse negativamente. ¿Cuál es el mejor argumento para gestionarlo en el roadshow?',
-       opts:['Decir que los fundadores necesitan el dinero por razones personales','Reducir el secondary a cero — cualquier venta de insiders es siempre negativa','Ofrecer un descuento adicional del 5% sobre el precio de IPO para compensar','Explicar que la venta es una rotación planificada y que los fundadores mantienen más del 75% del capital sujeto a lock-up de 180 días'],correct:3,
-       fb:'El mercado acepta el secondary cuando los fundadores siguen siendo el accionista de referencia y se comprometen con el lock-up. El mensaje correcto: "la venta representa menos del 10% de nuestra participación total, seguimos siendo el principal accionista, y estamos sujetos a un lock-up de 180 días". Si después del secondary los fundadores conservan >60% del capital, el mensaje es sólido. El problema sería si el secondary los deja con <30% — eso sí generaría preguntas sobre su convicción en la historia.'},
-      {q:'¿Qué es un "anchor investor" en el contexto de un IPO y por qué es valioso?',
-       opts:['El banco líder del proceso de colocación, que tiene la responsabilidad de garantizar el deal','Un fondo que se compromete a comprar un tramo significativo antes del roadshow, aportando credibilidad al proceso','El mayor accionista de la compañía antes de la salida a bolsa','El inversor minorista que compra más acciones en el tramo retail de la oferta'],correct:1,
-       fb:'Un anchor investor se compromete públicamente antes o al inicio del roadshow. Su participación es una señal al mercado: inversores sofisticados y de largo plazo creen en la historia. Esto tiene un efecto de credibilidad que facilita la construcción del libro de órdenes — otros fondos se sienten más cómodos participando cuando saben que un gestor de referencia ya está dentro. En IPOs de menor visibilidad o en mercados volátiles, un anchor sólido puede ser la diferencia entre un deal que se cierra y uno que se retira.'},
-      {q:'¿Cuál es el gross spread habitual para los bancos colocadores en un IPO europeo de ~€300m?',
-       opts:['0.5%–1.0% del tamaño de la oferta','3.5%–5.0% del tamaño de la oferta','1.5%–2.5% del tamaño de la oferta','7%–8% del tamaño de la oferta'],correct:1,
-       fb:'El gross spread en ECM europeo es típicamente 3.5%–5.0% del tamaño de la oferta. Para un deal de €300m supone €10.5m–€15m en comisiones para el sindicato bancario (divididas entre management fee, underwriting fee y selling concession). Es significativamente más barato que en EE.UU. (donde el 7% es el estándar histórico) pero más alto que en el mercado de deuda. Para deals más grandes (+€1bn), el spread comprime a 2.5%–3.5%.'},
-    ]},
-    {tag:'Mercado · Timing',title:'Condiciones de Mercado',qs:[
-      {q:'¿Cuáles son los factores que más favorecen el timing de un IPO?',
-       opts:['Alta volatilidad del mercado (VIX >30) — genera urgencia entre inversores','Mercado estable o en rally, sector con múltiplos altos y compañía con momentum financiero positivo','Tipos de interés subiendo aceleradamente — aumenta la rentabilidad exigida','EBITDA negativo — los inversores ven más potencial de mejora'],correct:1,
-       fb:'El timing ideal combina: mercados estables o alcistas (la ventana de IPO se cierra con rapidez en correcciones), sector con múltiplos altos (los comps anclan la valoración del deal), momentum financiero positivo (crecimiento acelerando o márgenes mejorando en los últimos trimestres) y pipeline de inversores activo. TechRail con +32% de crecimiento y margen del 35% tiene el perfil correcto — pero el timing de mercado es exógeno y puede cambiar en semanas.'},
-      {q:'¿Cuál es el objetivo principal del roadshow de un IPO?',
-       opts:['Negociar los términos finales del deal con el regulador bursátil','Acordar el precio definitivo de emisión con el Consejo de Administración','Preparar y firmar los documentos legales del prospecto con los abogados','Presentar la historia de inversión a fondos institucionales para generar demanda y construir el libro de órdenes'],correct:3,
-       fb:'El roadshow (normalmente 1–2 semanas) es el corazón del proceso de IPO. Los directivos (CEO + CFO) y los bancos visitan a los mayores fondos de gestión activa en 4–6 ciudades europeas. En cada reunión presentan el modelo de negocio, el plan financiero y la tesis de inversión. Al final de cada día, los bancos consolidan las indicaciones de demanda (IOIs). Con esa información construyen el libro de órdenes y fijan el precio definitivo — normalmente en el extremo alto del price range si el libro está 3x covered o más.'},
-      {q:'¿Qué es el "aftermarket performance" y por qué le importa al banco colocador?',
-       opts:['La evolución del precio de la acción en los días y semanas posteriores al IPO, clave para la reputación del colocador','El rendimiento financiero del banco en la operación una vez cobradas las comisiones','El desempeño operativo de la compañía en el primer año post-cotización','El retorno que obtienen los inversores minoristas en el tramo retail'],correct:0,
-       fb:'El aftermarket performance (primera semana–primer mes) es crítico para la reputación del banco. Un IPO que cae inmediatamente —"broke issue"— significa que el banco fijó un precio demasiado alto. Los inversores pierden dinero y en los próximos deals serán más cautos con ese banco. La regla no escrita: un buen IPO debería cotizar un 5–15% por encima del precio de emisión al cierre del primer día. Más del 30% sería "dinero dejado sobre la mesa" por el emisor; caída inmediata sería un fallo de colocación.'},
-      {q:'¿Cuándo se fija definitivamente el precio de emisión en un IPO?',
-       opts:['Al inicio del proceso, antes del roadshow — para dar certeza a los inversores','En el momento de publicar el prospecto definitivo, junto con el price range indicativo','Al cierre del roadshow, una vez construido el libro de órdenes y evaluada la demanda a cada nivel de precio','En la apertura del primer día de cotización, en función del primer precio de mercado'],correct:2,
-       fb:'El precio definitivo se fija al cierre del roadshow, normalmente la noche del último día de reuniones con inversores. El proceso: (1) durante el roadshow, los bancos toman indicaciones sin commitment formal; (2) al cierre, abren el "closing book" donde los fondos firman órdenes vinculantes; (3) en pocas horas, los bancos consolidan el libro y fijan el precio; (4) se asignan acciones con preferencia a inversores de largo plazo; (5) T+2, primer día de cotización. El price range publicado al inicio es solo indicativo.'},
-    ]},
-    {tag:'Síntesis · Recomendación',title:'Veredicto Final ECM',qs:[
-      {q:'¿Cuál sería la recomendación más equilibrada al comité de ECM sobre el precio de este IPO?',
-       opts:['Fijar el precio en el máximo posible — el mercado de software está fuerte','Reducir el tamaño del IPO a €100m para minimizar el riesgo de ejecución','Fijar un precio que deje un 5–10% de upside para el inversor, priorizando fondos de largo plazo en el libro','Posponer el IPO hasta que los comps coticen a múltiplos aún más altos'],correct:2,
-       fb:'La recomendación institucional correcta tiene cuatro componentes: (1) precio con upside — un 5–10% de subida el primer día es la señal de éxito tanto para el mercado como para la reputación del banco; (2) calidad sobre cantidad en el libro — priorizar fondos de largo plazo sobre hedge funds que rotan rápido; (3) justificar el secondary con el argumento de que los fundadores mantienen posición dominante con lock-up; (4) preparar el guidance de forma conservadora para el primer trimestre post-IPO — un primer "earnings beat" es el mejor catalizador de re-rating positivo.'},
-      {q:'¿Qué limitación principal tiene cotizar únicamente en el mercado doméstico para una empresa con presencia en 14 países europeos?',
-       opts:['Los mercados domésticos no permiten a empresas con operaciones internacionales cotizar en ellos','Los índices bursátiles domésticos solo incluyen compañías del mismo sector','Obligación de publicar los informes exclusivamente en el idioma del país de cotización','Menor liquidez y base inversora internacional vs. una doble cotización en Euronext u otra bolsa de mayor tamaño'],correct:3,
-       fb:'Cotizar solo en un mercado doméstico de tamaño medio limita el acceso a capital internacional y la liquidez del valor. Los grandes fondos de gestión activa con mandatos europeos o globales tienen acceso técnico, pero los flujos de trading son menores. Para una empresa con operaciones en 14 países europeos y ambición de crecimiento, una cotización o doble cotización en Euronext haría el valor más accesible a fondos del norte de Europa y aumentaría la liquidez en el mercado secundario.'},
-      {q:'¿Cuál es la secuencia correcta del proceso de IPO desde el mandato hasta la cotización?',
-       opts:['Selección de bancos → due diligence y prospecto → roadshow y book building → precio → cotización','Roadshow → prospecto → selección de bancos → fijación del precio → cotización','Fijación del precio → roadshow → prospecto → cotización','Cotización → roadshow → prospecto → selección de bancos'],correct:0,
-       fb:'La secuencia estándar: (1) selección de bancos y firma del mandato, (2) due diligence financiero, legal y comercial + redacción del prospecto (4–6 meses), (3) pre-deal investor education (reuniones informales sin commitments), (4) publicación del prospecto y price range, (5) roadshow y book building (1–2 semanas), (6) precio definitivo al cierre del roadshow, (7) asignación de acciones, (8) primer día de cotización (T+2 del pricing). El proceso completo suele durar 6–9 meses desde el mandato inicial.'},
-      {q:'¿Cuál sería la principal señal de alarma en el libro de órdenes que indicaría que el precio es demasiado alto?',
-       opts:['Que el libro esté cubierto 3x al precio de referencia desde el primer día del roadshow','Que la mayoría de órdenes sean de fondos de largo plazo con horizonte de 3+ años','Que el libro solo se cubra justo al cierre del roadshow y con muchas órdenes a precio límite en el extremo inferior del rango','Que los anchor investors pidan un descuento adicional del 2% respecto al precio de referencia'],correct:2,
-       fb:'Un libro que solo se llena al final del roadshow, con muchas órdenes a precio límite en el extremo inferior del rango, es la señal clásica de que el precio es demasiado alto para la demanda real. Los inversores que ponen órdenes condicionadas al precio más bajo posible están señalando que no ven suficiente upside al precio de referencia. En esa situación, el banco puede bajar el precio para generar más demanda — o reducir el tamaño de la oferta. Forzar el precio alto con un libro así suele resultar en un aftermarket negativo.'},
-    ]},
+  "context": [
+   {
+    "title": "La operación",
+    "desc": "Los préstamos vencen pronto y la empresa quiere dejar de depender de sus bancos. El plan es emitir su primer bono: 350 M€ a siete años, con un cupón del 6,50% y sin posibilidad de recomprarlo durante los tres primeros. Con 310 M€ cancela toda la deuda, paga 10 M€ de gastos y guarda el resto.",
+    "items": []
+   },
+   {
+    "title": "Quién está en la mesa",
+    "desc": "El fundador controla la compañía y quiere pagar lo menos posible. La directora financiera nunca se ha sentado delante de inversores de bonos. Y esos inversores, fondos de high yield, van a preguntar siempre lo mismo: cuánta caja hay, qué pasa si el año sale mal y quién cobra primero.",
+    "items": []
+   },
+   {
+    "title": "Tu encargo",
+    "desc": "Trabajas en DCM, en el banco que coloca el bono. Mañana hay reunión con la empresa. Tienes que llegar con las ratios hechas, una idea clara del precio y una respuesta para cuando el fundador pregunte por qué le exigen tantas condiciones.",
+    "items": [
+     "Toda la deuda actual se cancela con el bono y lo que sobra se queda en caja.",
+     "El bono lleva covenants de incurrencia: solo permite deuda adicional si EBITDA / intereses es de 2,0x o más."
+    ]
+   }
+  ],
+  "blocks": [
+   {
+    "tag": "Bloque 1 de 5",
+    "title": "Los números",
+    "qs": [
+     {
+      "q": "¿Cuál es la deuda neta / EBITDA tras la emisión?",
+      "opts": [
+       "4,9x",
+       "4,5x",
+       "4,0x",
+       "5,0x"
+      ],
+      "correct": 1,
+      "fb": "Caja final: 5 + (350 − 310 − 10) = 35 M€. Deuda neta: 350 − 35 = 315. 315 / 70 = 4,5x. Los 5,0x son sobre deuda bruta."
+     },
+     {
+      "q": "¿Cuánto paga en intereses al año?",
+      "opts": [
+       "24,50 M€",
+       "20,48 M€",
+       "22,75 M€",
+       "15,75 M€"
+      ],
+      "correct": 2,
+      "fb": "350 × 6,50% = 22,75 M€. El cupón se paga sobre el nominal, no sobre la deuda neta."
+     },
+     {
+      "q": "¿Cuál es la cobertura de intereses?",
+      "opts": [
+       "2,0x",
+       "4,5x",
+       "2,6x",
+       "3,1x"
+      ],
+      "correct": 3,
+      "fb": "70 / 22,75 = 3,1x. Hay margen sobre el 2,0x que exige el bono para endeudarse más."
+     },
+     {
+      "q": "El EBITDA sube a 80 M€ y la deuda neta no cambia. ¿Cuál es la deuda neta / EBITDA?",
+      "opts": [
+       "4,4x",
+       "3,9x",
+       "4,5x",
+       "3,1x"
+      ],
+      "correct": 1,
+      "fb": "315 / 80 = 3,9x. Si te sale 4,4x has usado la deuda bruta de 350 M€. La ratio también baja cuando creces, no solo cuando pagas deuda."
+     }
+    ]
+   },
+   {
+    "tag": "Bloque 2 de 5",
+    "title": "El precio",
+    "qs": [
+     {
+      "q": "Si el bono sale a la par, ¿cuál es el diferencial sobre mid-swap?",
+      "opts": [
+       "450 pb",
+       "400 pb",
+       "650 pb",
+       "250 pb"
+      ],
+      "correct": 1,
+      "fb": "6,50% − 2,50% = 4,00%, es decir, 400 puntos básicos. A la par, cupón y rentabilidad coinciden."
+     },
+     {
+      "q": "El mercado pide 6,75% y el cupón se queda en 6,50%. ¿A qué precio sale, más o menos?",
+      "opts": [
+       "98,6%",
+       "100,3%",
+       "101,4%",
+       "96,1%"
+      ],
+      "correct": 0,
+      "fb": "Si la rentabilidad supera al cupón, el precio baja de 100. Con duración cercana a 5,5: 0,25% × 5,5 ≈ 1,4 puntos menos."
+     },
+     {
+      "q": "La primera call es a la par más medio cupón. ¿A qué precio puede recomprar en el año 3?",
+      "opts": [
+       "100,00%",
+       "101,00%",
+       "106,50%",
+       "103,25%"
+      ],
+      "correct": 3,
+      "fb": "100 + 6,50 / 2 = 103,25%. Después suele bajar cada año hasta 100. El 101% se asocia al cambio de control."
+     },
+     {
+      "q": "¿Por qué quiere el inversor que el bono no se pueda recomprar en tres años?",
+      "opts": [
+       "Para asegurarse esos cupones",
+       "Para poder votar en la junta",
+       "Para cobrar antes el principal",
+       "Para venderlo cuando quiera"
+      ],
+      "correct": 0,
+      "fb": "Si los tipos bajan, a la empresa le interesa recomprar y emitir más barato. El inversor perdería un buen cupón justo cuando es difícil encontrar otro igual."
+     }
+    ]
+   },
+   {
+    "tag": "Bloque 3 de 5",
+    "title": "La documentación",
+    "qs": [
+     {
+      "q": "¿Cuándo se comprueba un covenant de incurrencia?",
+      "opts": [
+       "Cada trimestre, pase lo que pase",
+       "Solo el día del vencimiento",
+       "Cuando lo pide un bonista",
+       "Cuando la empresa quiere actuar"
+      ],
+      "correct": 3,
+      "fb": "Se comprueba al endeudarse, repartir dividendos o comprar. El que se mide cada trimestre es el de mantenimiento, más propio de préstamos."
+     },
+     {
+      "q": "Con cobertura mínima de 2,0x, ¿cuánta deuda nueva al 6,50% cabe por esa vía?",
+      "opts": [
+       "Unos 350 M€",
+       "Unos 70 M€",
+       "Unos 188 M€",
+       "Unos 538 M€"
+      ],
+      "correct": 2,
+      "fb": "Intereses máximos: 70 / 2 = 35 M€. Quedan 35 − 22,75 = 12,25 M€. 12,25 / 6,50% = 188 M€. Los 538 son deuda total, no adicional."
+     },
+     {
+      "q": "Venden la empresa. ¿Qué derecho suele tener el bonista?",
+      "opts": [
+       "Exigir el doble de cupón",
+       "Vender el bono al 101%",
+       "Convertir el bono en acciones",
+       "Vetar al nuevo propietario"
+      ],
+      "correct": 1,
+      "fb": "Es la cláusula de cambio de control. Si el bono cotiza por encima de 101, a nadie le interesa usarla."
+     },
+     {
+      "q": "¿Qué documento explica los riesgos a quien compra el bono?",
+      "opts": [
+       "El contrato de agencia",
+       "La carta de mandato",
+       "La carta de auditoría",
+       "El folleto de emisión"
+      ],
+      "correct": 3,
+      "fb": "El folleto describe la empresa, los riesgos y las condiciones del bono. La carta de mandato es entre la empresa y los bancos."
+     }
+    ]
+   },
+   {
+    "tag": "Bloque 4 de 5",
+    "title": "Si va mal",
+    "qs": [
+     {
+      "q": "El EBITDA cae un 30%. ¿Dónde queda la deuda neta / EBITDA?",
+      "opts": [
+       "4,5x",
+       "6,4x",
+       "5,9x",
+       "7,1x"
+      ],
+      "correct": 1,
+      "fb": "70 × 0,7 = 49 M€. 315 / 49 = 6,4x."
+     },
+     {
+      "q": "Con esa caída, ¿ha incumplido el bono?",
+      "opts": [
+       "No, mientras pague los intereses",
+       "Sí, por superar 6,0x de deuda",
+       "No, porque no tiene covenants",
+       "Sí, por caer la cobertura"
+      ],
+      "correct": 0,
+      "fb": "La cobertura baja a 2,2x, pero con incurrencia nada se activa solo por empeorar. Sí tiene covenants: limitan lo que puede hacer a partir de ahora."
+     },
+     {
+      "q": "En el año 7 el mercado solo presta 4,0x un EBITDA de 70 M€. ¿Qué hueco queda con la misma deuda neta?",
+      "opts": [
+       "105 M€",
+       "70 M€",
+       "35 M€",
+       "0 M€"
+      ],
+      "correct": 2,
+      "fb": "4,0 × 70 = 280 M€. 315 − 280 = 35 M€ que tendría que poner el accionista o salir de ventas. Eso es riesgo de refinanciación."
+     },
+     {
+      "q": "¿Qué señal te preocuparía antes en una empresa muy endeudada?",
+      "opts": [
+       "Que la caja baje cada trimestre",
+       "Que el beneficio contable oscile",
+       "Que cambie la imagen de marca",
+       "Que cotice un competidor nuevo"
+      ],
+      "correct": 0,
+      "fb": "Las deudas se pagan con caja, no con beneficio contable. Una empresa puede declarar beneficios y quedarse sin dinero para el cupón."
+     }
+    ]
+   },
+   {
+    "tag": "Bloque 5 de 5",
+    "title": "Recomendación",
+    "qs": [
+     {
+      "q": "El dueño quiere vender en 18 meses. ¿Qué alternativa plantearías?",
+      "opts": [
+       "Un Term Loan B",
+       "Un bono sin call",
+       "Pagarés a tres meses",
+       "Un bono a 10 años"
+      ],
+      "correct": 0,
+      "fb": "Un Term Loan B se puede amortizar antes con poco coste. Un bono sin call obliga a pagar una prima alta si se recompra pronto."
+     },
+     {
+      "q": "Tener rating cuesta 0,3 M€ al año y rebaja el cupón 25 pb. ¿Compensa?",
+      "opts": [
+       "No, cuesta unos 0,3 M€ más",
+       "Sí, ahorra unos 8,8 M€ al año",
+       "Sí, ahorra unos 0,6 M€ al año",
+       "No cambia nada: se compensan"
+      ],
+      "correct": 2,
+      "fb": "350 × 0,25% = 0,875 M€ de ahorro. Menos 0,3 M€ de coste: unos 0,6 M€ netos al año, además de más inversores."
+     },
+     {
+      "q": "El libro está cubierto 1,1 veces al 6,75%. ¿Qué haces con el precio?",
+      "opts": [
+       "Bajarlo a 6,50% con decisión",
+       "Bajarlo a 6,25% y reducir",
+       "Mantenerlo en 6,75%",
+       "Anunciar que está agotado"
+      ],
+      "correct": 2,
+      "fb": "Con 1,1x, unas pocas órdenes que se caigan dejan el bono sin cubrir. Se aprieta el precio cuando sobra demanda, no cuando llega justa."
+     },
+     {
+      "q": "Costa Eólica quiere atraer fondos sostenibles. ¿Qué formato encaja mejor?",
+      "opts": [
+       "Un bono perpetuo",
+       "Un bono cupón cero",
+       "Un bono convertible",
+       "Un bono verde"
+      ],
+      "correct": 3,
+      "fb": "El dinero de un bono verde se destina a proyectos que cumplen criterios ambientales, y también puede refinanciarlos. Exige informar de en qué se usa."
+     }
+    ]
+   }
   ]
-},
-
-/* ──────────────── M&A ──────────────── */
-ma:{
-  id:'ma', label:'M&A · AquaGroup / FuentePura',
-  title:'AquaGroup / FuentePura', subtitle:'Adquisición · €1.2bn EV',
-  eyebrow:'Caso Práctico · Mergers & Acquisitions',
-  desc:'AquaGroup es una empresa cotizada y líder en gestión de infraestructuras hídricas en Europa (market cap €3.5bn, rating BBB). Quiere adquirir FuentePura, empresa privada y líder en gestión municipal del agua en el mercado doméstico con 4.2 millones de conexiones activas. FuentePura opera bajo un modelo de concesión a largo plazo con administraciones locales, lo que le confiere flujos de caja altamente predecibles. EBITDA LTM: €95m. Deuda neta: €380m. EV ofertado: €1.2bn. La transacción es un cash deal financiado con 60% deuda nueva y 40% caja propia. Eres el analista M&A asesorando a AquaGroup en el lado comprador.',
-  statVal:'€1.2bn', statSub:'M&A · Buy-side · Cash deal', statLabel:'Enterprise Value',
-  badges:['Buy-side · Comprador','Utilities · Agua','Cash deal','Rating BBB'],
-  accent:'#3d1a1a',
-  kpis:[
-    {l:'EV ofertado',v:'€1.2bn'},{l:'EBITDA LTM',v:'€95m'},
-    {l:'Deuda neta target',v:'€380m'},{l:'Equity value',v:'€820m'},
-    {l:'Market cap AquaGroup',v:'€3.5bn'},{l:'EV/EBITDA implícito',v:'12.6x'},
+ },
+ "ecm": {
+  "id": "ecm",
+  "label": "ECM · La salida a bolsa de TechRail",
+  "title": "La salida a bolsa de TechRail",
+  "subtitle": "Valoración, oferta y libro de órdenes",
+  "eyebrow": "Caso práctico · Equity Capital Markets",
+  "desc": "TechRail hace el software que avisa a las compañías de tren de que una pieza va a fallar antes de que falle. Cambiar de proveedor es caro y lento, así que los clientes se quedan. Gana 60 M€ de EBITDA y debe 140 M€. Empresas parecidas cotizan a 21 veces su EBITDA.",
+  "statVal": "11–13 €",
+  "statSub": "OPV · Por acción",
+  "statLabel": "Rango de precio",
+  "badges": [
+   "Software ferroviario",
+   "Primera cotización",
+   "Acciones nuevas y existentes"
   ],
-  context:[
-    {title:'Lógica estratégica',desc:'La adquisición de FuentePura responde a una lógica de consolidación de mercado con tres pilares estratégicos claros. La combinación crearía el mayor operador de agua del mercado doméstico.',
-     items:['Complementariedad geográfica — FuentePura opera en mercados donde AquaGroup tiene presencia mínima, eliminando el solapamiento competitivo','Activos regulados con flujos predecibles — los contratos de concesión de 20–30 años con administraciones locales son el tipo de activo más estable del sector','Sinergias de escala — compras conjuntas de materiales, centralización de back-office y plataforma tecnológica compartida pueden generar €18m anuales','Defensa de posición — no adquirir FuentePura abre la puerta a que un competidor o fondo de infraestructuras lo haga, cambiando el equilibrio del mercado']},
-    {title:'Riesgos principales',desc:'Cuatro riesgos que el comité de M&A debe analizar antes de aprobar la transacción y que condicionarán la estructura del deal.',
-     items:['Riesgo de integración — combinar culturas, sistemas IT y procesos distintos puede ser más lento y costoso de lo previsto','Sinergias — la evidencia empírica muestra que >50% de las adquisiciones no alcanzan las sinergias prometidas en el momento del anuncio','Presión sobre el rating BBB — el mayor apalancamiento post-adquisición puede llevar a Fitch o Moody\'s a revisar el rating, encareciendo toda la deuda existente','Riesgo de concesiones — si las concesiones más relevantes tienen plazos de renovación próximos, el perfil de flujos es menos predecible de lo que aparenta']},
+  "accent": "#1b3a5c",
+  "kpis": [
+   {
+    "l": "Acciones actuales",
+    "v": "80 millones"
+   },
+   {
+    "l": "Acciones nuevas",
+    "v": "15 millones"
+   },
+   {
+    "l": "Acciones que vende el fondo",
+    "v": "10 millones"
+   },
+   {
+    "l": "Rango de precio",
+    "v": "11 a 13 €"
+   },
+   {
+    "l": "EBITDA",
+    "v": "60 M€"
+   },
+   {
+    "l": "Deuda neta actual",
+    "v": "140 M€"
+   },
+   {
+    "l": "Gastos de la empresa",
+    "v": "10 M€"
+   },
+   {
+    "l": "EV/EBITDA de comparables",
+    "v": "21x"
+   }
   ],
-  blocks:[
-    {tag:'Valoración · Deal Metrics',title:'Valoración de FuentePura',qs:[
-      {q:'FuentePura tiene EBITDA LTM de €95m y EV ofertado de €1.2bn. ¿A qué múltiplo EV/EBITDA se compra?',
-       opts:['10.5x','8.9x','14.2x','12.6x'],correct:3,
-       fb:'€1.2bn ÷ €95m = 12.6x EV/EBITDA. Para utilities de agua con concesiones a largo plazo en Europa, el rango histórico de transacciones está entre 10x y 14x, dependiendo de la duración media restante de los contratos. 12.6x está en la zona media-alta del rango — justificable si las concesiones tienen >15 años restantes de media y los contratos incluyen cláusulas de revisión tarifaria ligadas a inflación.'},
-      {q:'FuentePura tiene deuda neta de €380m. ¿Cuál es el equity value que se paga a los accionistas vendedores?',
-       opts:['€1.58bn','€380m','€820m','€1.2bn'],correct:2,
-       fb:'Equity Value = EV – Deuda Neta = €1.2bn – €380m = €820m. Esta es la cantidad que AquaGroup transfiere en efectivo a los accionistas de FuentePura. Los €380m de deuda existente del target pueden asumirse (AquaGroup hereda la deuda) o refinanciarse como parte de la transacción. En cualquier caso, el precio económico total es el EV de €1.2bn — los €380m de deuda asumida son parte del coste de adquisición.'},
-      {q:'AquaGroup cotiza a 13x EV/EBITDA y compra FuentePura a 12.6x. ¿Qué implica para la valoración relativa del deal?',
-       opts:['Es ligeramente accretive en múltiplo — compra más barato de lo que el mercado la valora a ella misma','Es muy dilutivo en múltiplo — AquaGroup destruye valor comprando por encima de su propia valoración','No tiene ninguna implicación — los múltiplos de comprador y target nunca son comparables','Es totalmente neutral — 12.6x y 13x son prácticamente iguales'],correct:0,
-       fb:'Comprar a 12.6x siendo valorada a 13x es un accretion de múltiplo de ~3% — pequeño pero positivo. El mercado lo percibe como una señal de disciplina financiera. Sin embargo, lo que realmente importa al mercado es el EPS accretion o dilution: ¿el beneficio por acción de AquaGroup sube o baja post-adquisición? Para saberlo hay que modelar el EBITDA combinado con sinergias menos el coste de la deuda de adquisición. Si las sinergias de €18m se materializan, el deal es claramente accretive en EPS a partir del año 2.'},
-      {q:'¿Qué método de valoración es más apropiado para FuentePura como empresa de concesiones reguladas?',
-       opts:['Solo múltiplos de transacciones comparables — son el estándar del mercado en M&A','Múltiplo P/E — el estándar en utilities cotizadas','DCF sobre los flujos de caja contractuales de las concesiones, considerando plazo, tarifa y renovabilidad','Valoración por activos a liquidación — el valor contable de la infraestructura física'],correct:2,
-       fb:'Las empresas de concesiones reguladas tienen un valor intrínseco ligado a los flujos contractuales durante el periodo concesional. El DCF es el método más preciso: modela cada concesión por separado con su plazo restante, tarifa regulada, mecanismo de revisión y CapEx de mantenimiento comprometido. Los múltiplos de comparables son complementarios como sanity check, pero sin un DCF no se puede evaluar correctamente el impacto de la renovación o vencimiento de las concesiones en el valor del negocio.'},
-    ]},
-    {tag:'Sinergias · Value Creation',title:'Análisis de Sinergias',qs:[
-      {q:'¿Cuál es la diferencia fundamental entre sinergias de costes y sinergias de ingresos en M&A?',
-       opts:['Las de costes son más predecibles y rápidas de ejecutar; las de ingresos son más inciertas porque dependen de terceros','Las de costes se contabilizan como menor EBITDA; las de ingresos como mayor revenue','Las de ingresos se consiguen siempre antes que las de costes en el proceso de integración','Son conceptualmente equivalentes — ambas se presentan con la misma convicción al comité'],correct:0,
-       fb:'Esta distinción es clave en cualquier presentación de M&A. Las sinergias de costes (eliminar back-office duplicado, renegociar contratos de materiales con mayor poder de compra, centralizar IT y finanzas) son predecibles, medibles y se materializan en 12–24 meses. Las de ingresos (cross-selling, nuevos contratos que el target solo no hubiera ganado) dependen de terceros y pueden tardar 3–5 años. En un comité de M&A, las de costes se presentan con alta convicción; las de ingresos como "upside potencial no incluido en el caso base".'},
-      {q:'AquaGroup estima sinergias de €18m anuales. A un múltiplo de capitalización de 12x, ¿cuánto valor crean?',
-       opts:['€18m — el valor de las sinergias es simplemente su importe anual','€108m — se capitaliza a 6x por el mayor riesgo de ejecución','€216m — valor incremental que no estaba en el precio de compra de €1.2bn','€360m — múltiplo más alto porque las sinergias son de menor riesgo'],correct:2,
-       fb:'€18m × 12x = €216m de valor incremental que no estaba en el precio de compra. Si las sinergias se materializan completamente, el precio efectivo de adquisición se reduce de 12.6x a 10.6x EV/EBITDA combinado (€1.2bn ÷ (€95m + €18m) = 10.6x). Esto ilustra por qué los compradores estratégicos pueden pagar más que los fondos financieros: capturan sinergias que los fondos no pueden generar, lo que les da más "capacidad de pago".'},
-      {q:'¿Qué es el "PPA" (Purchase Price Allocation) en contabilidad de adquisiciones y qué impacto tiene en el P&L?',
-       opts:['El acuerdo de compraventa firmado entre comprador y vendedor al cierre','El plan de pagos aplazados al vendedor pactado en el acuerdo','El análisis de sinergias que justifica el precio ante el comité','El proceso contable post-cierre de asignar el precio pagado entre activos tangibles, intangibles identificados y goodwill'],correct:3,
-       fb:'El PPA (IFRS 3) es la asignación contable del precio de compra entre: activos tangibles a valor razonable, intangibles identificados (contratos de concesión, cartera de clientes — que se amortizan en el P&L y reducen el EBITDA reportado durante 5–20 años), y goodwill como residual (la prima pagada por sinergias y posición estratégica, que no se amortiza pero se testa anualmente por impairment). El impacto en el P&L de AquaGroup post-adquisición puede ser significativo y debe modelarse antes de presentar al comité.'},
-      {q:'Si el EBITDA de FuentePura cae un 10% por dificultades de integración, ¿cuál es el EBITDA combinado incluyendo sinergias?',
-       opts:['€113m — sinergias compensan exactamente la caída','€103.5m — €85.5m de FuentePura ajustado más €18m de sinergias','€85.5m — el EBITDA de FuentePura ajustado sin contar sinergias','€95m — el EBITDA base sin ajuste'],correct:1,
-       fb:'EBITDA de FuentePura ajustado (–10%): €95m × 0.9 = €85.5m. Más sinergias de €18m: €85.5m + €18m = €103.5m. El múltiplo post-sinergias incluso en este escenario de stress sería €1.2bn ÷ €103.5m ≈ 11.6x — aún dentro del rango histórico de transacciones comparables. Este análisis de sensibilidad combinada (menor EBITDA + sinergias) es el que el comité de M&A pedirá para entender la robustez del caso de inversión.'},
-    ]},
-    {tag:'Financiación · Estructura',title:'Estructura del Deal',qs:[
-      {q:'AquaGroup financia el deal con 60% deuda y 40% caja propia sobre el equity value de €820m. ¿Cuánta deuda de adquisición levanta?',
-       opts:['€492m','€328m','€600m','€720m'],correct:0,
-       fb:'60% de €820m = €492m de nueva deuda de adquisición. Los €328m restantes (40%) salen de la caja de AquaGroup o de una ampliación de capital si no tiene liquidez suficiente. El leverage combinado post-deal (deuda de FuentePura €380m + nueva deuda de adquisición €492m + deuda propia existente de AquaGroup) habrá que analizar cuidadosamente vs. el EBITDA combinado para evaluar el impacto en el rating BBB.'},
-      {q:'¿Cuál es el principal riesgo de apalancar en exceso la adquisición para AquaGroup, que tiene rating BBB?',
-       opts:['El regulador sectorial puede prohibir la adquisición si el comprador tiene demasiada deuda','La deuda excesiva puede presionar el rating BBB, encareciendo toda la deuda existente y futura del grupo combinado','Las utilities nunca pueden financiar adquisiciones con deuda — solo pueden usar capital propio','Los bonistas existentes de AquaGroup pueden vetar la operación si el leverage sube'],correct:1,
-       fb:'Para utilities con rating investment grade (BBB o superior), mantener el IG es una restricción de negocio, no solo financiera. Con IG, AquaGroup puede emitir bonos a tipos de ~3–4%; si bajan a high yield (BB), el coste sube a 6–7%+ sobre toda la deuda existente y futura. Antes de aprobar el deal, el análisis de rating pro-forma (leverage combinado, ICR, FFO/deuda) es obligatorio. Si el deal amenaza el IG, habría que contemplar una ampliación de capital o un plan de desinversión de activos para reducir leverage rápidamente post-cierre.'},
-      {q:'¿Qué es un "earn-out" y cuándo se recomienda incluirlo en la estructura de un deal de M&A?',
-       opts:['Un descuento en el precio base vinculado a los riesgos identificados en la due diligence','Una opción del comprador para adquirir más participación en el target en una segunda fase','Un mecanismo de devolución del precio si las sinergias no se materializan en el plazo acordado','Un pago diferido y condicionado a que el target alcance ciertos objetivos financieros post-cierre'],correct:3,
-       fb:'El earn-out permite diferir parte del precio y vincularlo al rendimiento futuro. Si el vendedor proyecta un EBITDA de €110m en 2026 y AquaGroup es más conservadora, el earn-out convierte esa diferencia en un compromiso: si se cumple, el vendedor recibe el pago adicional; si no, AquaGroup paga menos. Es útil cuando hay un gap de valoración basado en proyecciones distintas. El riesgo: puede generar conflictos post-cierre sobre si se han cumplido las métricas — los KPIs deben definirse con precisión quirúrgica.'},
-      {q:'El deal representa €820m — el 23.4% del market cap de AquaGroup (€3.5bn). ¿Qué implica en términos de governance?',
-       opts:['Nada especial — los deals de M&A no requieren aprobaciones adicionales a las del consejo','Solo requiere aprobación del CEO y del CFO, al tratarse de una decisión operativa estándar','Al superar el 20% del market cap, habitualmente se requiere aprobación de la junta general de accionistas','Debe aprobarse por un comité regulatorio independiente antes de someter al consejo'],correct:2,
-       fb:'La mayoría de normativas bursátiles y estatutos corporativos exigen que los deals transformacionales (normalmente >20–25% del market cap del comprador) sean sometidos a aprobación de la junta general de accionistas. Esto añade 2–3 meses al calendario del deal y crea riesgo de ejecución: los accionistas podrían votar en contra si consideran el precio excesivo o el leverage resultante inaceptable. El banco asesor deberá preparar un análisis de Fairness Opinion — un dictamen independiente de que el precio es justo para los accionistas de AquaGroup.'},
-    ]},
-    {tag:'Due Diligence · Protecciones',title:'Due Diligence y Riesgos',qs:[
-      {q:'FuentePura tiene litigios pendientes por €40m. ¿Cuál es el mecanismo estándar para gestionar este riesgo en el precio?',
-       opts:['Ignorarlo — los litigios son normales en utilities y no impactan el precio','Crear una cuenta de escrow por el importe contingente que se libera al vendedor o cubre condenas según el resultado','Pedir al vendedor que cierre todos los litigios antes de la firma del acuerdo','Incluir los €40m como activo adicional que eleva el EV a €1.24bn'],correct:1,
-       fb:'El escrow es el mecanismo estándar para contingencias litigiosas. Parte del precio de compra (habitualmente el importe total en riesgo o un porcentaje de él) se bloquea en una cuenta de tercera parte. Si el litigio se resuelve favorablemente, el dinero se libera al vendedor. Si hay condena, el importe cubre la deuda. El escrow protege al comprador sin romper el deal ni obligar al vendedor a cerrar litigios (lo cual suele ser impracticable en el calendario de un M&A).'},
-      {q:'¿Qué es una cláusula MAC (Material Adverse Change) y cuándo protege al comprador?',
-       opts:['Una cláusula que permite al vendedor subir el precio si los resultados mejoran antes del cierre','Un mecanismo de ajuste del precio según la deuda neta real en el momento del cierre','Una garantía que el vendedor deposita para asegurar que las sinergias se materialicen','Una cláusula que permite al comprador rescindir el deal si ocurre un evento adverso material entre la firma y el cierre'],correct:3,
-       fb:'La cláusula MAC protege al comprador durante el período entre la firma del SPA y el cierre del deal (que puede ser 6–12 meses en deals con aprobaciones complejas). Se activaría si ocurre un evento que altera materialmente el negocio: pérdida de una concesión significativa, condena judicial masiva, deterioro severo del EBITDA (>15–20%). Definir qué es "material" en el SPA es uno de los puntos de negociación más intensos entre abogados de comprador y vendedor — y determina en la práctica si la cláusula es accionable.'},
-      {q:'¿Qué distingue el mecanismo "locked box" del mecanismo "completion accounts" en M&A?',
-       opts:['Locked box fija el precio sobre cuentas auditadas de una fecha pasada; completion accounts ajustan el precio según la situación real en el momento del cierre','Locked box es exclusivo para deals de private equity; completion accounts para deals estratégicos','Son sinónimos — ambos producen exactamente el mismo precio final para el vendedor','Locked box es más caro legalmente y solo se usa en deals de más de €1bn'],correct:0,
-       fb:'En locked box, las partes acuerdan el precio sobre cuentas cerradas auditadas de una fecha pasada. Desde esa fecha hasta el cierre, el vendedor no puede extraer valor (dividendos, intereses intragrupo) salvo operaciones ordinarias permitidas. El precio es definitivo y no hay ajuste. En completion accounts, el precio inicial es indicativo y se ajusta al cierre en función de la deuda neta y el capital circulante reales en esa fecha — más preciso pero más complejo y litigioso. En Europa, locked box se ha convertido en el estándar por su mayor simplicidad y certeza para ambas partes.'},
-      {q:'¿Cuál es la principal razón por la que la due diligence comercial (CDD) es tan relevante como la financiera en M&A?',
-       opts:['La CDD permite negociar un precio más bajo porque siempre identifica problemas de negocio','La CDD es obligatoria por ley en todas las transacciones de M&A por encima de €500m','La CDD valida las hipótesis de crecimiento del plan de negocio y las sinergias de ingresos — que son los principales drivers del valor pagado','La CDD solo es relevante en deals de private equity, no en adquisiciones estratégicas'],correct:2,
-       fb:'La due diligence comercial valida si el modelo de negocio del target es tan sólido como parece en el information memorándum del vendedor. Para FuentePura, respondería preguntas como: ¿las concesiones son renovables o habrá concurso público? ¿Hay riesgo de que los municipios internalicen el servicio? ¿El pipeline de nuevas concesiones es creíble? Estas respuestas condicionan directamente el DCF y la valoración. Sin CDD, el comprador está pagando un precio basado en proyecciones del vendedor sin validación independiente.'},
-    ]},
-    {tag:'Negociación · Veredicto',title:'Veredicto Final M&A',qs:[
-      {q:'¿Cuál es el argumento más sólido para que el comité de M&A de AquaGroup apruebe la adquisición?',
-       opts:['El precio de 12.6x es históricamente el más bajo pagado en utilities de agua europeas','La combinación crea el líder de mercado con concesiones de largo plazo, flujos predecibles y €216m de valor en sinergias — a un múltiplo inferior al de AquaGroup','FuentePura tiene EBITDA creciendo al 30% anual, lo que justifica pagar una prima significativa','La deuda de FuentePura desaparece contablemente al ser consolidada por AquaGroup'],correct:1,
-       fb:'La tesis de inversión se articula sobre tres pilares: (1) liderazgo de mercado post-combinación con mayor poder de negociación en concesiones y materiales; (2) flujos de caja contractuales y predecibles respaldados por concesiones a largo plazo — el perfil de deuda más atractivo posible para un grupo utilities; y (3) €216m de valor en sinergias que reduce el múltiplo efectivo de 12.6x a 10.6x post-sinergias. Presentado así, el deal es defensible aunque el precio parezca alto a primera vista.'},
-      {q:'El vendedor pide €1.35bn de EV vs. los €1.2bn ofrecidos. ¿Cuál es el argumento más efectivo para resistir la subida?',
-       opts:['Amenazar con retirar la oferta aunque AquaGroup no tenga alternativa real','Aceptar €1.35bn pero eliminar el escrow de litigios como compensación al precio más alto','Demostrar que €1.35bn implica 14.2x EV/EBITDA — en el extremo superior del rango de comparables — y señalar los riesgos de renovación de concesiones y los litigios como justificación del descuento','Decir que AquaGroup no tiene financiación para €1.35bn, aunque sí la tenga'],correct:2,
-       fb:'El argumento de fundamentals es el más sólido y el que mejor resiste en una negociación de M&A: "14.2x está en el extremo del rango histórico de transacciones comparables. Las concesiones tienen plazos de renovación próximos que reducen la certeza de flujos más allá de 5–7 años, y hay contingencias litigiosas de €40m. Nuestro modelo soporta €1.2bn con las sinergias que podemos generar; a €1.35bn el deal deja de ser accretive en EPS en el horizonte de 3 años." Si hay un gap de valoración, proponer un earn-out puede ser la vía de compromiso.'},
-      {q:'¿Qué hito formal marca el "closing" o cierre de una adquisición M&A?',
-       opts:['La aprobación del Consejo de Administración del comprador en la reunión donde se presenta el deal','La firma del SPA (Share Purchase Agreement) entre comprador y vendedor','La publicación del comunicado de prensa anunciando el acuerdo al mercado','La transferencia simultánea de las acciones del target al comprador y del precio al vendedor, una vez cumplidas todas las condiciones precedentes'],correct:3,
-       fb:'El closing es el momento jurídico y económico en que se produce la transferencia simultánea: acciones del target al comprador y precio en efectivo al vendedor. Es distinto de la firma del SPA, que puede producirse meses antes. Antes del closing deben cumplirse todas las condiciones precedentes del SPA: aprobaciones de autoridades de competencia, aprobación de la junta de accionistas del comprador si aplica, ausencia de MAC, y cualquier otra condición acordada. En deals con muchas condiciones regulatorias, 6–12 meses entre firma y closing son habituales.'},
-      {q:'¿Cuál es el mayor riesgo de ejecución post-cierre en esta adquisición?',
-       opts:['Que los tipos de interés suban antes de que AquaGroup pueda refinanciar la deuda de adquisición','Que las sinergias no se materialicen y que la integración operativa sea más lenta y costosa de lo estimado','Que FuentePura pierda todas sus concesiones en los 12 meses posteriores al cierre','Que AquaGroup caiga en bolsa el día del anuncio del deal por reacción negativa del mercado'],correct:1,
-       fb:'El integration risk es el riesgo número uno post-cierre en M&A, y la evidencia empírica es contundente: más del 50% de las adquisiciones no alcanzan las sinergias estimadas en el momento del anuncio. Las causas más frecuentes: sobrestimación de las sinergias de costes, choque de culturas organizativas que ralentiza la integración, y fuga de talento clave del target. Para mitigarlo: designar un integration manager dedicado desde el día 1 post-firma, fijar KPIs de sinergias con ownership individual, y comunicar internamente con claridad y velocidad.'},
-    ]},
+  "context": [
+   {
+    "title": "La operación",
+    "desc": "La empresa quiere salir a bolsa entre 11 y 13 € por acción. Hoy tiene 80 millones de acciones. Emitirá 15 millones nuevas para reducir deuda, y el fondo que la controla venderá otros 10 millones. Los gastos de la empresa son 10 M€.",
+    "items": []
+   },
+   {
+    "title": "Quién está en la mesa",
+    "desc": "El fondo quiere el precio más alto posible, porque vende ahora. El fundador, que tiene 32 millones de acciones y no vende ninguna, prefiere que la acción suba después. Los inversores piden un descuento por comprar una empresa que nunca ha cotizado. Los tres tienen razón, y los tres te van a llamar.",
+    "items": []
+   },
+   {
+    "title": "Tu encargo",
+    "desc": "Estás en ECM, en el banco que dirige la salida. Tienes que calcular qué entra en la empresa y a qué valoración sale, entender el libro de órdenes y recomendar un precio. También tendrás que saber decir que hoy no es el día.",
+    "items": [
+     "Usa el punto medio del rango, 12 €, salvo que la pregunta diga otra cosa.",
+     "La oferta tiene acciones nuevas y acciones que vende el fondo."
+    ]
+   }
+  ],
+  "blocks": [
+   {
+    "tag": "Bloque 1 de 5",
+    "title": "La oferta",
+    "qs": [
+     {
+      "q": "¿Cuál es el tamaño total de la oferta?",
+      "opts": [
+       "960 M€",
+       "180 M€",
+       "300 M€",
+       "120 M€"
+      ],
+      "correct": 2,
+      "fb": "(15 + 10) millones × 12 € = 300 M€. De ellos, 180 son acciones nuevas y 120 son del fondo."
+     },
+     {
+      "q": "¿Cuánto dinero neto entra en la empresa?",
+      "opts": [
+       "300 M€",
+       "290 M€",
+       "180 M€",
+       "170 M€"
+      ],
+      "correct": 3,
+      "fb": "Solo las acciones nuevas llevan dinero a la empresa: 15 × 12 = 180. Menos 10 de gastos: 170 M€. Lo que vende el fondo es para el fondo."
+     },
+     {
+      "q": "¿Qué parte del capital queda en manos de nuevos inversores?",
+      "opts": [
+       "26%",
+       "31%",
+       "16%",
+       "25%"
+      ],
+      "correct": 0,
+      "fb": "25 millones vendidos / 95 millones totales = 26%. El denominador incluye las acciones nuevas."
+     },
+     {
+      "q": "¿Qué parte de la oferta es primaria, es decir, acciones nuevas?",
+      "opts": [
+       "40%",
+       "75%",
+       "60%",
+       "16%"
+      ],
+      "correct": 2,
+      "fb": "15 / 25 = 60%. El 40% restante es secundario: acciones que ya existían y vende el fondo. A los inversores les suele gustar que parte del dinero vaya a la empresa."
+     }
+    ]
+   },
+   {
+    "tag": "Bloque 2 de 5",
+    "title": "Valoración",
+    "qs": [
+     {
+      "q": "¿Cuál es la capitalización tras la oferta?",
+      "opts": [
+       "960 M€",
+       "1.260 M€",
+       "1.110 M€",
+       "1.140 M€"
+      ],
+      "correct": 3,
+      "fb": "95 millones × 12 € = 1.140 M€. Con 960 has olvidado las 15 millones de acciones nuevas."
+     },
+     {
+      "q": "¿A qué EV/EBITDA sale a bolsa?",
+      "opts": [
+       "16,0x",
+       "18,5x",
+       "19,0x",
+       "21,3x"
+      ],
+      "correct": 1,
+      "fb": "Deuda neta final: 140 − 170 = −30 M€, es decir, caja neta. EV = 1.140 − 30 = 1.110. 1.110 / 60 = 18,5x."
+     },
+     {
+      "q": "Frente a los comparables, ¿qué descuento lleva la acción?",
+      "opts": [
+       "Un 12%",
+       "Un 21%",
+       "Un 30%",
+       "Un 5%"
+      ],
+      "correct": 0,
+      "fb": "EV justo: 21 × 60 = 1.260. Más 30 de caja: 1.290 de acciones. 1 − 1.140 / 1.290 = 12%. Se da ese margen para atraer a quien compra algo nuevo."
+     },
+     {
+      "q": "Si sale a 13 €, ¿a qué EV/EBITDA cotizaría?",
+      "opts": [
+       "20,6x",
+       "18,5x",
+       "19,8x",
+       "21,3x"
+      ],
+      "correct": 2,
+      "fb": "Capitalización: 95 × 13 = 1.235. Entran 15 × 13 − 10 = 185 M€, así que hay 45 de caja neta. EV: 1.190. 1.190 / 60 = 19,8x. Los 20,6x salen de olvidar la caja."
+     }
+    ]
+   },
+   {
+    "tag": "Bloque 3 de 5",
+    "title": "Mecánica",
+    "qs": [
+     {
+      "q": "Un fundador tiene 32 millones de acciones y no vende. ¿Qué porcentaje le queda?",
+      "opts": [
+       "32%",
+       "25%",
+       "40%",
+       "34%"
+      ],
+      "correct": 3,
+      "fb": "Tenía 32 / 80 = 40%. Ahora 32 / 95 = 34%. Se diluye por las acciones nuevas, no por las que vende el fondo."
+     },
+     {
+      "q": "Hay un greenshoe del 15% de la oferta. ¿Cuánto supone a 12 €?",
+      "opts": [
+       "18 M€",
+       "45 M€",
+       "171 M€",
+       "27 M€"
+      ],
+      "correct": 1,
+      "fb": "25 millones × 15% = 3,75 millones de acciones. × 12 € = 45 M€. Se calcula sobre toda la oferta."
+     },
+     {
+      "q": "La acción cae bajo el precio de salida. ¿Qué hace el banco estabilizador?",
+      "opts": [
+       "Suspende la cotización un día",
+       "Ejerce el greenshoe completo",
+       "Devuelve el dinero al inversor",
+       "Compra acciones en el mercado"
+      ],
+      "correct": 3,
+      "fb": "El banco vendió de más al principio. Si el precio cae, recompra en mercado y sostiene la acción. Si sube, ejerce el greenshoe para no perder."
+     },
+     {
+      "q": "La acción sube a 15 € tras salir a 12 €. ¿Qué hace el banco que vendió de más?",
+      "opts": [
+       "Ejerce el greenshoe a 12 €",
+       "Compra en el mercado a 15 €",
+       "Pide a la empresa que pare",
+       "Anula las acciones sobrantes"
+      ],
+      "correct": 0,
+      "fb": "Debe 3,75 millones de acciones. Comprarlas a 15 € le haría perder 3 € por acción, 11,25 M€. El greenshoe le permite conseguirlas al precio de salida."
+     }
+    ]
+   },
+   {
+    "tag": "Bloque 4 de 5",
+    "title": "Inversores",
+    "qs": [
+     {
+      "q": "¿Para qué sirve un inversor ancla?",
+      "opts": [
+       "Evitar el periodo de lock-up",
+       "Dar confianza al resto del libro",
+       "Sustituir al folleto de emisión",
+       "Garantizar un precio mínimo"
+      ],
+      "correct": 1,
+      "fb": "Un compromiso conocido antes de abrir reduce la incertidumbre. No garantiza precio y no libera de ninguna obligación."
+     },
+     {
+      "q": "¿Qué limita el lock-up del fondo?",
+      "opts": [
+       "Hablar con otros accionistas",
+       "Vender más acciones un tiempo",
+       "Votar en la junta de accionistas",
+       "Cobrar dividendos el primer año"
+      ],
+      "correct": 1,
+      "fb": "Suele durar unos 180 días para accionistas vendedores. Evita que el mercado tema una avalancha de acciones."
+     },
+     {
+      "q": "Hay demanda de sobra. ¿A quién darías más acciones?",
+      "opts": [
+       "Quien enviara antes su orden",
+       "Fondos que venden el primer día",
+       "Quien haya pedido la cifra mayor",
+       "Fondos que invierten a largo plazo"
+      ],
+      "correct": 3,
+      "fb": "Buscas un accionariado estable. Las órdenes grandes suelen venir infladas y llegar pronto no dice nada del plazo."
+     },
+     {
+      "q": "Un inversor pone una orden solo hasta 11,50 €. ¿Qué te aporta?",
+      "opts": [
+       "Muestra dónde cae la demanda",
+       "Garantiza que el libro se llena",
+       "Nada, solo cuentan las otras",
+       "Obliga a salir a 11,50 €"
+      ],
+      "correct": 0,
+      "fb": "Las órdenes con límite dibujan la curva de demanda. Sin ellas no sabes cuánta gente pierdes al subir el precio."
+     }
+    ]
+   },
+   {
+    "tag": "Bloque 5 de 5",
+    "title": "Recomendación",
+    "qs": [
+     {
+      "q": "El libro está cubierto 1,8 veces a 11 € y 0,7 veces a 13 €. ¿Dónde pones el precio?",
+      "opts": [
+       "En la media exacta: 12 €",
+       "En la parte baja del rango",
+       "En la parte alta del rango",
+       "Por encima del rango"
+      ],
+      "correct": 1,
+      "fb": "La demanda depende mucho del precio. Con 0,7x a 13 € no llenas. A 12 € no sabes cuánta hay: tendrías que mirar el libro en ese punto antes de decidir."
+     },
+     {
+      "q": "Sale a 12 € y el primer día sube un 40%. ¿Cuánto dejó de ingresar la empresa?",
+      "opts": [
+       "72 M€",
+       "300 M€",
+       "48 M€",
+       "120 M€"
+      ],
+      "correct": 0,
+      "fb": "40% × 180 M€ de acciones nuevas = 72 M€. Los otros 48 M€ los dejó de ganar el fondo. Una subida fuerte no siempre es una buena noticia."
+     },
+     {
+      "q": "La víspera, el mercado cae un 9% y dos comparables se hunden. ¿Qué recomiendas?",
+      "opts": [
+       "Subir el rango para compensar",
+       "Vender solo acciones del fondo",
+       "Aplazar la salida unas semanas",
+       "Seguir igual: ya está anunciado"
+      ],
+      "correct": 2,
+      "fb": "El aplazamiento cuesta reputación, pero salir con el libro débil puede marcar la acción durante años. Vender solo las del fondo deja a la empresa sin fondos."
+     },
+     {
+      "q": "TechRail puede salir ya a 11 € o esperar por si consigue 13 €. ¿Qué pesa más en la decisión?",
+      "opts": [
+       "Cuánto cobran los bancos",
+       "Qué prefiere la prensa",
+       "Si necesita el dinero ahora",
+       "Qué hizo el último rival"
+      ],
+      "correct": 2,
+      "fb": "Esperar es una apuesta. Si hay deuda que vence o una inversión en marcha, no te la puedes permitir. Si no hay prisa, puedes elegir el momento."
+     }
+    ]
+   }
   ]
-},
-
+ },
+ "coverage": {
+  "id": "coverage",
+  "label": "Coverage · Tu primera reunión con Grupo Nervión",
+  "title": "Tu primera reunión con Grupo Nervión",
+  "subtitle": "Encontrar la idea y ganarse la reunión",
+  "eyebrow": "Caso práctico · Client Coverage",
+  "desc": "Grupo Nervión fabrica componentes industriales. Vende 2.400 M€ al año, gana 288 M€ de EBITDA y cotiza en bolsa. También tiene Envases Norte, una filial con 40 M€ de EBITDA que compró hace años y que tiene poco que ver con el resto.",
+  "statVal": "300 M€",
+  "statSub": "Deuda por refinanciar",
+  "statLabel": "Vence en 14 meses",
+  "badges": [
+   "Industria",
+   "Cotizada",
+   "Fondo activista",
+   "30 minutos"
+  ],
+  "accent": "#1f3d2e",
+  "kpis": [
+   {
+    "l": "Ventas",
+    "v": "2.400 M€"
+   },
+   {
+    "l": "EBITDA",
+    "v": "288 M€"
+   },
+   {
+    "l": "Deuda neta",
+    "v": "720 M€"
+   },
+   {
+    "l": "EV/EBITDA actual",
+    "v": "6,5x"
+   },
+   {
+    "l": "EV/EBITDA del sector",
+    "v": "8,0x"
+   },
+   {
+    "l": "Vence en 14 meses",
+    "v": "300 M€"
+   },
+   {
+    "l": "Caja",
+    "v": "110 M€"
+   },
+   {
+    "l": "Línea sin usar",
+    "v": "250 M€"
+   }
+  ],
+  "context": [
+   {
+    "title": "La situación",
+    "desc": "El negocio va bien, pero la bolsa no se lo cree: Nervión cotiza a 6,5 veces su EBITDA y sus rivales, a 8. Además, dentro de 14 meses vencen 300 M€ de deuda. Tiene 110 M€ en caja y una línea de crédito de 250 M€ sin usar.",
+    "items": []
+   },
+   {
+    "title": "Quién está en la mesa",
+    "desc": "La directora financiera lleva dos años en el puesto y recibe a varios bancos cada semana. Un fondo activista acaba de comprar un 3% y todavía no ha dicho qué quiere. El banco con el que trabaja Nervión de siempre no va a quedarse quieto.",
+    "items": []
+   },
+   {
+    "title": "Tu encargo",
+    "desc": "Eres el banquero que cubre a Nervión y nunca habéis hecho una operación juntos. Tienes 30 minutos la semana que viene. No vas a vender un producto: vas a demostrar que has entendido su problema antes que los demás. Si sale bien, habrá segunda reunión.",
+    "items": [
+     "La deuda neta ya descuenta la caja.",
+     "La línea de crédito está concedida y sin usar.",
+     "Envases Norte está incluida en el EBITDA del grupo."
+    ]
+   }
+  ],
+  "blocks": [
+   {
+    "tag": "Bloque 1 de 5",
+    "title": "Conocer al cliente",
+    "qs": [
+     {
+      "q": "¿Qué margen EBITDA tiene Nervión?",
+      "opts": [
+       "8%",
+       "15%",
+       "30%",
+       "12%"
+      ],
+      "correct": 3,
+      "fb": "288 / 2.400 = 12%. Compáralo siempre con el sector antes de decir si es bueno o malo."
+     },
+     {
+      "q": "¿Cuál es su deuda neta / EBITDA?",
+      "opts": [
+       "6,5x",
+       "3,6x",
+       "2,1x",
+       "2,5x"
+      ],
+      "correct": 3,
+      "fb": "720 / 288 = 2,5x. No parece un problema de cuánta deuda tiene, sino de cuándo vence."
+     },
+     {
+      "q": "¿Cuánto valen hoy sus acciones?",
+      "opts": [
+       "1.152 M€",
+       "1.584 M€",
+       "1.872 M€",
+       "2.592 M€"
+      ],
+      "correct": 0,
+      "fb": "EV: 6,5 × 288 = 1.872 M€. Menos 720 de deuda neta: 1.152 M€."
+     },
+     {
+      "q": "Nervión paga 36 M€ de intereses al año. ¿Cuál es su cobertura EBITDA / intereses?",
+      "opts": [
+       "8,0x",
+       "12,5x",
+       "2,5x",
+       "5,0x"
+      ],
+      "correct": 0,
+      "fb": "288 / 36 = 8,0x. Paga los intereses con holgura. Refuerza la idea de que el problema es el vencimiento, no el coste."
+     }
+    ]
+   },
+   {
+    "tag": "Bloque 2 de 5",
+    "title": "Encontrar la idea",
+    "qs": [
+     {
+      "q": "Si cotizara al múltiplo del sector, ¿cuánto subirían las acciones?",
+      "opts": [
+       "Un 23%",
+       "Un 54%",
+       "Un 15%",
+       "Un 38%"
+      ],
+      "correct": 3,
+      "fb": "8,0 × 288 = 2.304. Menos 720 = 1.584. 1.584 / 1.152 − 1 = 37,5%. El EV sube un 23%, pero la deuda multiplica el efecto en las acciones."
+     },
+     {
+      "q": "Vende Envases Norte a 7,0x y usa todo para pagar deuda. ¿Qué deuda neta / EBITDA queda?",
+      "opts": [
+       "2,2x",
+       "1,5x",
+       "1,8x",
+       "2,5x"
+      ],
+      "correct": 2,
+      "fb": "Ingresa 280 M€. Deuda: 440. EBITDA: 248. 440 / 248 = 1,8x. Si divides entre 288 olvidas que el EBITDA de la filial también se va."
+     },
+     {
+      "q": "Con caja y línea, ¿puede pagar el vencimiento de 300 M€?",
+      "opts": [
+       "Sí, con 60 M€ de margen",
+       "No, le faltan 190 M€",
+       "No, le faltan 50 M€",
+       "Sí, con 110 M€ de margen"
+      ],
+      "correct": 0,
+      "fb": "110 + 250 − 300 = 60 M€. Puede, pero se queda casi sin liquidez. Hay conversación."
+     },
+     {
+      "q": "¿Por qué puede crear valor vender Envases Norte a 7,0x?",
+      "opts": [
+       "Se vende más cara que el grupo",
+       "Sube el EBITDA que queda",
+       "Desaparece la deuda entera",
+       "Aumentan las ventas totales"
+      ],
+      "correct": 0,
+      "fb": "El grupo cotiza a 6,5x. Vender 40 M€ de EBITDA a 7,0x son 20 M€ más de lo que le asigna el mercado, antes de impuestos y costes. Además, el grupo queda más fácil de entender."
+     }
+    ]
+   },
+   {
+    "tag": "Bloque 3 de 5",
+    "title": "La reunión",
+    "qs": [
+     {
+      "q": "¿Con qué tema abrirías los 30 minutos?",
+      "opts": [
+       "La historia de nuestro banco",
+       "Los rankings de operaciones",
+       "El vencimiento de 300 M€",
+       "Una compra en otro continente"
+      ],
+      "correct": 2,
+      "fb": "Tiene fecha y le quita el sueño a una directora financiera. Los rankings interesan más al banco que al cliente."
+     },
+     {
+      "q": "¿Qué pondrías en la primera página?",
+      "opts": [
+       "La idea y su efecto en cifras",
+       "El organigrama del equipo",
+       "Las operaciones del último año",
+       "El aviso legal y el índice"
+      ],
+      "correct": 0,
+      "fb": "Si solo lee una página, que sea esa: qué propones y cuánto mejora. El resto va detrás."
+     },
+     {
+      "q": "Te dice que otro banco cobra 10 pb menos. ¿Qué respondes?",
+      "opts": [
+       "Cambio de tema con educación",
+       "Pregunto qué incluye esa oferta",
+       "Digo que nuestro servicio es mejor",
+       "Igualo el precio en el momento"
+      ],
+      "correct": 1,
+      "fb": "Puede tener otro plazo, menos importe o condiciones distintas. Comparar bien es más útil que rebajar y más creíble que presumir."
+     },
+     {
+      "q": "La directora dice que el activista no le preocupa. ¿Qué haces?",
+      "opts": [
+       "Le digo que está equivocada",
+       "Cambio de tema enseguida",
+       "Llamo al fondo al salir",
+       "Le enseño qué pediría el fondo"
+      ],
+      "correct": 3,
+      "fb": "Verlo desde el otro lado es útil y no la obliga a darte la razón. Suele preguntar por el descuento en bolsa y por la filial, justo tus dos ideas."
+     }
+    ]
+   },
+   {
+    "tag": "Bloque 4 de 5",
+    "title": "El negocio del banco",
+    "qs": [
+     {
+      "q": "Refinanciar paga un 0,50% sobre 300 M€ y vender la filial un 1,20% sobre 280 M€. ¿Cuánto ingresa el banco?",
+      "opts": [
+       "3,4 M€",
+       "9,9 M€",
+       "4,9 M€",
+       "1,5 M€"
+      ],
+      "correct": 2,
+      "fb": "300 × 0,50% = 1,50. 280 × 1,20% = 3,36. Total: 4,86 M€. La venta paga más, pero la refinanciación abre la puerta."
+     },
+     {
+      "q": "Una línea consume 3,6 M€ de capital y deja 0,54 M€ al año tras impuestos. ¿Qué rentabilidad da?",
+      "opts": [
+       "7%",
+       "54%",
+       "12%",
+       "15%"
+      ],
+      "correct": 3,
+      "fb": "0,54 / 3,6 = 15%. Si el banco exige un 12%, pasa. Por eso el crédito suele ir acompañado de otro negocio."
+     },
+     {
+      "q": "¿Quién ejecuta la refinanciación si se aprueba?",
+      "opts": [
+       "Research, tras publicar nota",
+       "DCM, con Coverage al lado",
+       "El equipo de Compliance",
+       "Coverage, sin otros equipos"
+      ],
+      "correct": 1,
+      "fb": "Coverage lleva la relación y coordina. El producto lo ejecuta su equipo. Research es independiente y no participa en la venta."
+     },
+     {
+      "q": "¿Quién aprueba dentro del banco una línea de crédito nueva?",
+      "opts": [
+       "El banquero de Coverage",
+       "La directora de Nervión",
+       "El comité de riesgos",
+       "El equipo de Research"
+      ],
+      "correct": 2,
+      "fb": "Coverage la propone y la defiende, pero no la aprueba. Quien vende la operación no puede ser quien decide si el riesgo es aceptable."
+     }
+    ]
+   },
+   {
+    "tag": "Bloque 5 de 5",
+    "title": "Situaciones delicadas",
+    "qs": [
+     {
+      "q": "Otro equipo del banco asesora a un posible comprador de Envases Norte. ¿Qué haces?",
+      "opts": [
+       "Preguntar detalles al compañero",
+       "Avisar al equipo de conflictos",
+       "Contárselo a la clienta",
+       "Seguir, son equipos distintos"
+      ],
+      "correct": 1,
+      "fb": "El control de conflictos existe para eso. Contarlo rompe la confidencialidad con el otro cliente y preguntar rompe la barrera interna."
+     },
+     {
+      "q": "Te adelanta unos resultados malos que aún no son públicos. ¿Qué haces?",
+      "opts": [
+       "Vendo mis propias acciones",
+       "Lo comunico a Compliance",
+       "Aviso a la mesa de acciones",
+       "Lo comento con Research"
+      ],
+      "correct": 1,
+      "fb": "Es información privilegiada. Se registra y no se comparte ni se usa. Lo contrario es ilegal."
+     },
+     {
+      "q": "Termina la reunión. ¿Cuál es el mejor seguimiento?",
+      "opts": [
+       "Presentación de 80 páginas",
+       "Llamar cada día esa semana",
+       "Nota hoy con un paso y una fecha",
+       "Esperar a que llame ella"
+      ],
+      "correct": 2,
+      "fb": "Un correo corto: qué se habló, qué enviarás y cuándo. Mantiene viva la conversación sin agobiar."
+     },
+     {
+      "q": "Te pide opinión sobre una compra que no ves clara, aunque daría una buena comisión. ¿Qué dices?",
+      "opts": [
+       "Que lo decida su consejo",
+       "Que no la veo, y por qué",
+       "Que pida otra opinión fuera",
+       "Que adelante, y la estudiamos"
+      ],
+      "correct": 1,
+      "fb": "Pierdes una comisión y ganas un cliente. Las relaciones de Coverage duran años, y se recuerda quién avisó y quién empujó."
+     }
+    ]
+   }
+  ]
+ },
+ "syndicate": {
+  "id": "syndicate",
+  "label": "Syndicate · Un bono de 500 M€ en una mañana",
+  "title": "Un bono de 500 M€ en una mañana",
+  "subtitle": "Precio, libro y reparto",
+  "eyebrow": "Caso práctico · Syndicate",
+  "desc": "Red Cantábrica gestiona redes eléctricas. Es un negocio regulado y aburrido, justo lo que gusta a los inversores de bonos. Tiene rating A− y emite casi todos los años. Sus bonos a 5 años cotizan a MS + 80 y los de 10 años, a MS + 117,5.",
+  "statVal": "500 M€",
+  "statSub": "Rating A− · 7 años",
+  "statLabel": "Tamaño emisión",
+  "badges": [
+   "Rating A−",
+   "Redes eléctricas",
+   "Emisor habitual",
+   "Una mañana"
+  ],
+  "accent": "#33264a",
+  "kpis": [
+   {
+    "l": "Importe",
+    "v": "500 M€"
+   },
+   {
+    "l": "Plazo",
+    "v": "7 años"
+   },
+   {
+    "l": "Precio inicial (IPT)",
+    "v": "MS + 130"
+   },
+   {
+    "l": "Guía",
+    "v": "MS + 110"
+   },
+   {
+    "l": "Mid-swap a 7 años",
+    "v": "2,60%"
+   },
+   {
+    "l": "Sus bonos a 5 años",
+    "v": "MS + 80"
+   },
+   {
+    "l": "Sus bonos a 10 años",
+    "v": "MS + 117,5"
+   },
+   {
+    "l": "Libro en la guía",
+    "v": "1.900 M€"
+   }
+  ],
+  "context": [
+   {
+    "title": "La operación",
+    "desc": "Hoy quiere colocar 500 M€ a siete años, y hacerlo en una mañana. El banco abre con un precio inicial de MS + 130. A media mañana, con las órdenes entrando, baja la guía a MS + 110 y el libro llega a 1.900 M€. Queda lo difícil: decidir el precio final.",
+    "items": []
+   },
+   {
+    "title": "Quién está en la mesa",
+    "desc": "La tesorera del emisor ve un libro enorme y quiere apretar más. Las aseguradoras y gestoras quieren cobrar algo por encima de lo que ya cotiza. Los fondos rápidos quieren bonos para venderlos esa misma tarde. Y los comerciales de tu banco defienden cada uno a su cliente.",
+    "items": []
+   },
+   {
+    "title": "Tu encargo",
+    "desc": "Llevas el libro en la mesa de Syndicate. Te toca calcular el valor justo, decidir hasta dónde bajar el precio y repartir los bonos. Mañana, cuando el bono empiece a cotizar, todo el mercado verá si acertaste.",
+    "items": [
+     "MS es mid-swap y los diferenciales van en puntos básicos.",
+     "Al fijar el precio en MS + 100, el libro baja de 1.900 a 1.350 M€. En MS + 90 quedaría en 480 M€."
+    ]
+   }
+  ],
+  "blocks": [
+   {
+    "tag": "Bloque 1 de 5",
+    "title": "Antes de abrir",
+    "qs": [
+     {
+      "q": "Interpolando sus bonos a 5 y 10 años, ¿cuál es el valor justo a 7 años?",
+      "opts": [
+       "MS + 99",
+       "MS + 88",
+       "MS + 95",
+       "MS + 110"
+      ],
+      "correct": 2,
+      "fb": "De 5 a 10 años la curva sube 37,5 pb. A 7 años llevas 2 de esos 5 años: 80 + 37,5 × 2/5 = 95."
+     },
+     {
+      "q": "¿Por qué empezar en MS + 130, muy por encima del valor justo?",
+      "opts": [
+       "Porque el emisor tiene mal rating",
+       "Para que el banco gane el margen",
+       "Porque lo exige el regulador",
+       "Para atraer órdenes y luego apretar"
+      ],
+      "correct": 3,
+      "fb": "Un inicio generoso crea impulso. Con demanda dentro, el precio se ajusta. El margen no se lo queda el banco."
+     },
+     {
+      "q": "Quieres sondear a tres inversores antes del anuncio. ¿Qué es imprescindible?",
+      "opts": [
+       "Hacerlo por mensaje personal",
+       "Elegir solo clientes amigos",
+       "Seguir el protocolo de sondeo",
+       "Decir el nombre y luego avisar"
+      ],
+      "correct": 2,
+      "fb": "Puede ser información privilegiada. Se pide consentimiento, se avisa de las restricciones y se deja registro antes de dar detalles."
+     },
+     {
+      "q": "¿Qué miras primero la mañana de la emisión?",
+      "opts": [
+       "Cuántos bancos hay en el grupo",
+       "Cómo abre el mercado de crédito",
+       "A cuánto cerró ayer el petróleo",
+       "Qué dijo la prensa del emisor"
+      ],
+      "correct": 1,
+      "fb": "Si los diferenciales se abren con fuerza, el precio de ayer ya no sirve. También miras qué otros emisores salen ese día, porque compites por los mismos inversores."
+     }
+    ]
+   },
+   {
+    "tag": "Bloque 2 de 5",
+    "title": "El precio",
+    "qs": [
+     {
+      "q": "¿Qué rentabilidad paga el bono a MS + 100?",
+      "opts": [
+       "3,60%",
+       "3,50%",
+       "2,70%",
+       "3,90%"
+      ],
+      "correct": 0,
+      "fb": "2,60% + 1,00% = 3,60%. Cien puntos básicos son un punto porcentual."
+     },
+     {
+      "q": "A MS + 100, ¿qué prima de emisión paga sobre el valor justo?",
+      "opts": [
+       "0 pb",
+       "5 pb",
+       "15 pb",
+       "30 pb"
+      ],
+      "correct": 1,
+      "fb": "100 − 95 = 5 pb. Es lo que el emisor paga de más por vender 500 M€ de golpe."
+     },
+     {
+      "q": "Pasar de MS + 130 a MS + 100, ¿cuánto ahorra al emisor cada año?",
+      "opts": [
+       "5,0 M€",
+       "0,15 M€",
+       "1,5 M€",
+       "15 M€"
+      ],
+      "correct": 2,
+      "fb": "500 M€ × 0,30% = 1,5 M€ al año, 10,5 M€ en siete años. Esto es lo que aporta un buen libro."
+     },
+     {
+      "q": "El mid-swap sube a 2,75% antes de fijar el precio. ¿Qué rentabilidad paga a MS + 100?",
+      "opts": [
+       "3,85%",
+       "3,75%",
+       "3,60%",
+       "2,85%"
+      ],
+      "correct": 1,
+      "fb": "2,75% + 1,00% = 3,75%. El diferencial no cambia, pero al emisor le cuesta más. Por eso se vigilan los dos números."
+     }
+    ]
+   },
+   {
+    "tag": "Bloque 3 de 5",
+    "title": "El libro",
+    "qs": [
+     {
+      "q": "¿Cuántas veces está cubierto a MS + 100?",
+      "opts": [
+       "2,7 veces",
+       "1,4 veces",
+       "1,0 veces",
+       "3,8 veces"
+      ],
+      "correct": 0,
+      "fb": "1.350 / 500 = 2,7. En la guía eran 3,8: al apretar 10 pb se han ido 550 M€."
+     },
+     {
+      "q": "El emisor pide MS + 90. ¿Qué le dices?",
+      "opts": [
+       "Adelante, sobra demanda",
+       "A ese precio no se cubre",
+       "Mejor subir a 600 M€",
+       "Hay que abrir otro libro"
+      ],
+      "correct": 1,
+      "fb": "A 90 quedan 480 M€ para 500. Y estarías por debajo del valor justo. Los 1.900 iniciales no son la demanda real a cualquier precio."
+     },
+     {
+      "q": "Un fondo pide 100 M€, diez veces lo habitual. ¿Qué sospechas?",
+      "opts": [
+       "Que quiere el control",
+       "Que conoce al emisor",
+       "Que hay un error legal",
+       "Que infla la orden"
+      ],
+      "correct": 3,
+      "fb": "Espera que le recorten y pide de más. Hay que hablar con él y contar esa orden con prudencia."
+     },
+     {
+      "q": "Al pasar de MS + 110 a MS + 100, ¿qué parte del libro se fue?",
+      "opts": [
+       "41%",
+       "10%",
+       "29%",
+       "71%"
+      ],
+      "correct": 2,
+      "fb": "(1.900 − 1.350) / 1.900 = 29%. Si te sale 41% has dividido entre el libro final. Perder algo es normal; perder tanto en 10 pb avisa de que estás cerca del límite."
+     }
+    ]
+   },
+   {
+    "tag": "Bloque 4 de 5",
+    "title": "El reparto",
+    "qs": [
+     {
+      "q": "Con reparto proporcional a MS + 100, ¿cuánto recibe quien pidió 100 M€?",
+      "opts": [
+       "26 M€",
+       "100 M€",
+       "50 M€",
+       "37 M€"
+      ],
+      "correct": 3,
+      "fb": "500 / 1.350 = 37%. En la práctica no se reparte a partes iguales: pesa la calidad del inversor."
+     },
+     {
+      "q": "¿A quién darías prioridad?",
+      "opts": [
+       "Cuentas de compra y venta rápida",
+       "El que no puso límite de precio",
+       "Aseguradoras y gestoras",
+       "La orden que llegó última"
+      ],
+      "correct": 2,
+      "fb": "Mantienen el bono y dan estabilidad. Quien vende al día siguiente presiona el precio."
+     },
+     {
+      "q": "¿Qué ganan los bancos si la comisión es del 0,25%?",
+      "opts": [
+       "1,25 M€",
+       "12,5 M€",
+       "2,50 M€",
+       "0,25 M€"
+      ],
+      "correct": 0,
+      "fb": "500 M€ × 0,25% = 1,25 M€, a repartir entre los bancos del sindicato."
+     },
+     {
+      "q": "Un inversor pidió 50 M€, recibió 10 y llama enfadado. ¿Qué haces?",
+      "opts": [
+       "Le digo que fue cosa del emisor",
+       "Le explico el criterio de reparto",
+       "Le prometo más la próxima vez",
+       "Le paso bonos de otra cuenta"
+      ],
+      "correct": 1,
+      "fb": "El reparto debe poder explicarse y quedar registrado. Prometer bonos futuros o quitárselos a otro cliente te mete en un problema serio."
+     }
+    ]
+   },
+   {
+    "tag": "Bloque 5 de 5",
+    "title": "Al día siguiente",
+    "qs": [
+     {
+      "q": "El bono pasa a cotizar en MS + 108. Con duración 6, ¿cuánto baja el precio?",
+      "opts": [
+       "Un 0,5%",
+       "Un 4,8%",
+       "Un 0,1%",
+       "Un 8,0%"
+      ],
+      "correct": 0,
+      "fb": "8 pb × 6 = 48 pb, cerca del 0,5%. Parece poco, pero sobre 500 M€ son unos 2,4 M€ de pérdida para los inversores."
+     },
+     {
+      "q": "¿Qué indica esa subida del diferencial, con el mercado estable?",
+      "opts": [
+       "Que se apretó demasiado",
+       "Que el emisor ha quebrado",
+       "Que el libro fue muy sólido",
+       "Que subieron los tipos base"
+      ],
+      "correct": 0,
+      "fb": "Con el mercado quieto, el problema es de la operación: precio muy justo o reparto a quien quería vender. Los tipos base no están en el diferencial."
+     },
+     {
+      "q": "Mañana hay dato de inflación a las 11:00. ¿Cuándo lanzarías el próximo bono?",
+      "opts": [
+       "Mañana, a las 11:01",
+       "Mañana, a las 10:45",
+       "Da igual, es un emisor A−",
+       "Hoy, si el mercado está abierto"
+      ],
+      "correct": 3,
+      "fb": "Evitas quedar con el libro abierto cuando sale el dato. Si hoy no se puede, espera a que el mercado lo digiera."
+     },
+     {
+      "q": "El emisor pregunta si la operación salió bien. ¿Qué le enseñas?",
+      "opts": [
+       "Solo el cupón que va a pagar",
+       "Los mensajes de felicitación",
+       "Solo cuántas veces se cubrió",
+       "Prima, libro y evolución posterior"
+      ],
+      "correct": 3,
+      "fb": "Un libro enorme puede significar que regalaste precio. Hace falta ver los tres: qué prima pagó, quién compró y cómo cotiza después."
+     }
+    ]
+   }
+  ]
+ },
+ "st": {
+  "id": "st",
+  "label": "S&amp;T · Un día en la mesa",
+  "title": "Un día en la mesa",
+  "subtitle": "Riesgo, cobertura y criterio",
+  "eyebrow": "Caso práctico · Sales &amp; Trading",
+  "desc": "Trabajas en la mesa de crédito de un banco. Das precio de compra y de venta de bonos de empresas a fondos, aseguradoras y gestoras. Tu negocio es la diferencia entre los dos precios. Tu problema es lo que pasa mientras tienes el bono y no aparece nadie que lo quiera.",
+  "statVal": "10 M€",
+  "statSub": "Bono corporativo",
+  "statLabel": "Nominal",
+  "badges": [
+   "Mesa de crédito",
+   "Bono corporativo",
+   "Opciones y divisa"
+  ],
+  "accent": "#4a3512",
+  "kpis": [
+   {
+    "l": "Tu precio de compra",
+    "v": "99,20"
+   },
+   {
+    "l": "Tu precio de venta",
+    "v": "99,50"
+   },
+   {
+    "l": "Nominal",
+    "v": "10 M€"
+   },
+   {
+    "l": "Duración del bono",
+    "v": "5"
+   },
+   {
+    "l": "DV01 de un futuro",
+    "v": "85 €"
+   },
+   {
+    "l": "Spot EUR/USD",
+    "v": "1,1000"
+   },
+   {
+    "l": "Tipo a 1 año EUR",
+    "v": "2%"
+   },
+   {
+    "l": "Tipo a 1 año USD",
+    "v": "4%"
+   }
+  ],
+  "context": [
+   {
+    "title": "La operación",
+    "desc": "Son las 9:20. Un fondo tiene que devolver dinero a sus clientes y necesita vender 10 M€ de un bono corporativo. Le das 99,20 y te dice que sí. Ya es tuyo. Tu precio de venta es 99,50, pero de momento no hay comprador.",
+    "items": []
+   },
+   {
+    "title": "Quién está en la mesa",
+    "desc": "El comercial que te trajo la orden quiere que cuides al cliente. Tu jefe mira la posición y tu límite de riesgo. El compañero de derivados está de vacaciones, así que hoy también atiendes consultas de opciones y de divisa.",
+    "items": []
+   },
+   {
+    "title": "Tu encargo",
+    "desc": "Tienes que saber cuánto puedes perder, cubrirte y soltar el bono sin regalarlo. Y durante el día te van a poner delante alguna decisión que no va de números. El resultado se mira al cierre. Cómo lo has conseguido, también.",
+    "items": [
+     "El DV01 es lo que ganas o pierdes si la rentabilidad se mueve un punto básico.",
+     "Los futuros son sobre deuda del Estado, no sobre el bono de la empresa."
+    ]
+   }
+  ],
+  "blocks": [
+   {
+    "tag": "Bloque 1 de 5",
+    "title": "La operación",
+    "qs": [
+     {
+      "q": "Si revendes todo a tu precio de venta, ¿cuánto ganas?",
+      "opts": [
+       "300.000 €",
+       "3.000 €",
+       "15.000 €",
+       "30.000 €"
+      ],
+      "correct": 3,
+      "fb": "(99,50 − 99,20)% × 10 M€ = 0,30% × 10 M€ = 30.000 €. Es el máximo, no lo seguro: mientras tanto tienes el riesgo."
+     },
+     {
+      "q": "¿Cuál es el DV01 de tu posición, más o menos?",
+      "opts": [
+       "9.900 €",
+       "500 €",
+       "50.000 €",
+       "5.000 €"
+      ],
+      "correct": 3,
+      "fb": "10 M€ × 0,992 × 5 × 0,0001 = 4.960 €. Cada punto básico te mueve unos 5.000 €."
+     },
+     {
+      "q": "¿En qué se diferencian Sales y Trading?",
+      "opts": [
+       "Uno mira bonos y otro acciones",
+       "Uno compra y el otro vende",
+       "Uno lleva clientes, otro riesgo",
+       "Uno opera y el otro audita"
+      ],
+      "correct": 2,
+      "fb": "Sales entiende al cliente y trae la operación. Trading pone precio y gestiona la posición. Se necesitan y a veces discuten."
+     },
+     {
+      "q": "¿Qué te haría ampliar la distancia entre tu precio de compra y el de venta?",
+      "opts": [
+       "Que el cupón sea fijo",
+       "Que el bono se negocie poco",
+       "Que el cliente sea habitual",
+       "Que el nominal sea redondo"
+      ],
+      "correct": 1,
+      "fb": "Si cuesta deshacer la posición, la llevas más tiempo y con más riesgo. Esa distancia es lo que cobras por asumirlo."
+     }
+    ]
+   },
+   {
+    "tag": "Bloque 2 de 5",
+    "title": "El riesgo",
+    "qs": [
+     {
+      "q": "Los tipos suben 10 pb y no te has cubierto. ¿Qué pasa?",
+      "opts": [
+       "Pierdes unos 500.000 €",
+       "Pierdes unos 50.000 €",
+       "Ganas unos 50.000 €",
+       "Pierdes unos 5.000 €"
+      ],
+      "correct": 1,
+      "fb": "10 × 5.000 = 50.000 €. Tienes el bono, y si la rentabilidad sube, el precio baja. Se esfuma más que toda la ganancia esperada."
+     },
+     {
+      "q": "¿Cuántos futuros vendes para cubrir los tipos?",
+      "opts": [
+       "58",
+       "118",
+       "85",
+       "5"
+      ],
+      "correct": 0,
+      "fb": "4.960 / 85 = 58 contratos. Vendes porque ganas con los futuros cuando el bono pierde por tipos."
+     },
+     {
+      "q": "Ya cubierto con futuros, ¿qué riesgo importante te queda?",
+      "opts": [
+       "Ninguno: estás cubierto",
+       "La divisa del cliente",
+       "El diferencial de crédito",
+       "La subida general de tipos"
+      ],
+      "correct": 2,
+      "fb": "El futuro cubre los tipos del Estado, no el riesgo propio de la empresa. Si empeora su crédito, pierdes igual."
+     },
+     {
+      "q": "Cubres con otro bono de duración 4 y precio 100. ¿Cuánto nominal vendes?",
+      "opts": [
+       "20,0 M€",
+       "10,0 M€",
+       "8,0 M€",
+       "12,4 M€"
+      ],
+      "correct": 3,
+      "fb": "Cada millón de ese bono tiene un DV01 de 400 €. 4.960 / 400 = 12,4 M€. Vender 10 M€ igualaría el nominal, pero no el riesgo."
+     }
+    ]
+   },
+   {
+    "tag": "Bloque 3 de 5",
+    "title": "Gestionar la posición",
+    "qs": [
+     {
+      "q": "El diferencial de la empresa sube 8 pb. ¿Cuál es el efecto?",
+      "opts": [
+       "Pierdes unos 40.000 €",
+       "No te afecta: hay cobertura",
+       "Pierdes unos 8.000 €",
+       "Ganas unos 40.000 €"
+      ],
+      "correct": 0,
+      "fb": "8 × 5.000 = 40.000 €. La cobertura con futuros no ayuda aquí, porque los tipos no se han movido."
+     },
+     {
+      "q": "Tienes demasiados bonos. ¿Cómo mueves tus precios?",
+      "opts": [
+       "Subes solo la compra",
+       "Los dejas sin tocar",
+       "Bajas compra y venta",
+       "Subes compra y venta"
+      ],
+      "correct": 2,
+      "fb": "Bajando los dos atraes compradores y ahuyentas a quien quiere venderte más. En la mesa se llama sesgar el precio."
+     },
+     {
+      "q": "Tu VaR diario al 99% es de 400.000 €. ¿Qué significa?",
+      "opts": [
+       "Pérdida máxima que puedes tener",
+       "Pérdida superada 1 día de cada 100",
+       "Capital que te presta el banco",
+       "Ganancia media de cada día"
+      ],
+      "correct": 1,
+      "fb": "En un día de cada cien esperas perder más de esa cifra. No dice cuánto más, y ahí está el peligro."
+     },
+     {
+      "q": "Un cliente te ofrece 99,45 por 4 M€, por debajo de tu precio de 99,50. ¿Qué miras antes de aceptar?",
+      "opts": [
+       "El cupón que paga el bono",
+       "La hora a la que cierra la bolsa",
+       "El precio al que compró el cliente",
+       "Mi posición y lo que cuesta tenerla"
+      ],
+      "correct": 3,
+      "fb": "Con demasiados bonos, ceder 0,05 puntos (2.000 €) para quitarte 4 M€ de riesgo puede ser un buen trato."
+     }
+    ]
+   },
+   {
+    "tag": "Bloque 4 de 5",
+    "title": "Opciones y divisa",
+    "qs": [
+     {
+      "q": "Vendes calls sobre 100.000 acciones con delta 0,45. ¿Cómo te cubres?",
+      "opts": [
+       "Compras 45.000 acciones",
+       "Vendes 45.000 acciones",
+       "Vendes 55.000 acciones",
+       "Compras 100.000 acciones"
+      ],
+      "correct": 0,
+      "fb": "Si la acción sube, pierdes en las calls vendidas. Comprar 45.000 acciones compensa ese movimiento, por ahora."
+     },
+     {
+      "q": "La acción sube y la delta pasa a 0,60. ¿Qué haces?",
+      "opts": [
+       "Vendes 15.000 acciones",
+       "Compras 15.000 acciones más",
+       "Nada, ya estabas cubierto",
+       "Vendes las 45.000 acciones"
+      ],
+      "correct": 1,
+      "fb": "Necesitas 60.000. Compras más caro y venderás más barato si baja: es el coste de estar corto de gamma. A cambio cobraste la prima."
+     },
+     {
+      "q": "¿Cuál es el forward EUR/USD a un año?",
+      "opts": [
+       "1,0788",
+       "1,1000",
+       "1,1216",
+       "1,1440"
+      ],
+      "correct": 2,
+      "fb": "1,1000 × 1,04 / 1,02 = 1,1216. El dólar paga más interés, así que a plazo un euro vale más dólares. Si no, habría arbitraje."
+     },
+     {
+      "q": "Una acción vale 50 €. Compras una call con strike 52 € por 1,50 €. ¿Desde qué precio ganas a vencimiento?",
+      "opts": [
+       "53,50 €",
+       "52,00 €",
+       "50,50 €",
+       "51,50 €"
+      ],
+      "correct": 0,
+      "fb": "52 + 1,50 = 53,50 €. Entre 52 y 53,50 € la ejerces y recuperas parte de la prima, pero sigues perdiendo."
+     }
+    ]
+   },
+   {
+    "tag": "Bloque 5 de 5",
+    "title": "Cierre y criterio",
+    "qs": [
+     {
+      "q": "Vendes el bono a 99,35, pierdes 4.000 € en la cobertura y pagas 400 € de financiación. ¿Resultado?",
+      "opts": [
+       "+25.600 €",
+       "+10.600 €",
+       "+15.000 €",
+       "−4.400 €"
+      ],
+      "correct": 1,
+      "fb": "0,15% × 10 M€ = 15.000 €. Menos 4.000 y menos 400: 10.600 €. El resultado siempre incluye cobertura y financiación."
+     },
+     {
+      "q": "Un cliente te avisa de una compra enorme. ¿Qué no puedes hacer?",
+      "opts": [
+       "Darle precio por el total",
+       "Pedirle algo más de tiempo",
+       "Dividir su orden en partes",
+       "Comprar antes para ti"
+      ],
+      "correct": 3,
+      "fb": "Adelantarte a la orden de un cliente es ilegal. Dar precio, pedir tiempo o trocear la orden son formas normales de ejecutarla."
+     },
+     {
+      "q": "Vas perdiendo y rozas tu límite. ¿Qué haces?",
+      "opts": [
+       "Doblo para recuperar antes",
+       "Espero a que se dé la vuelta",
+       "Reduzco y aviso a mi jefe",
+       "Lo cuento cuando se arregle"
+      ],
+      "correct": 2,
+      "fb": "Los límites existen para el día en que estás convencido de tener razón. Avisar pronto es incómodo. Ocultarlo acaba carreras."
+     },
+     {
+      "q": "Una trader gana 2 M€ con mucho riesgo. Otro gana 1 M€ con muy poco. ¿Cómo los comparas?",
+      "opts": [
+       "Por el resultado frente al riesgo",
+       "Por el resultado, sin más",
+       "Por el número de operaciones",
+       "Por la cantidad de clientes"
+      ],
+      "correct": 0,
+      "fb": "Ganar mucho arriesgando mucho puede ser suerte. Los bancos miran cuánto ganas por cada unidad de riesgo, porque es lo que se repite."
+     }
+    ]
+   }
+  ]
+ }
 };
 
 /* ═══════════════════════════════════════
    RANK TABLE
 ═══════════════════════════════════════ */
 const RANKS=[
-  {name:'Analyst',          min:0,  max:25,  icon:'📊'},
-  {name:'Associate',        min:26, max:49,  icon:'📈'},
-  {name:'Vice President',   min:50, max:69,  icon:'🏦'},
-  {name:'Director',         min:70, max:89,  icon:'🎯'},
-  {name:'Executive Director',min:90,max:95, icon:'⭐'},
-  {name:'Managing Director',min:96, max:100, icon:'👑'},
+  {name:'Analyst',          min:0,  max:25,  icon:'📊',
+   msg:'Te falta base. Lee todas las explicaciones y repite el caso mañana.'},
+  {name:'Associate',        min:26, max:49,  icon:'📈',
+   msg:'Entiendes la operación, pero fallas en los detalles que se preguntan en una entrevista.'},
+  {name:'Vice President',   min:50, max:69,  icon:'🏦',
+   msg:'Buena base. Repasa los bloques flojos y practica en voz alta.'},
+  {name:'Director',         min:70, max:89,  icon:'🎯',
+   msg:'Sabes calcular y sabes por qué. Trabaja la recomendación.'},
+  {name:'Executive Director',min:90,max:95, icon:'⭐',
+   msg:'Muy sólido. Ahora defiéndelo ante alguien que te lleve la contraria.'},
+  {name:'Managing Director',min:96, max:100, icon:'👑',
+   msg:'Pleno. Prueba con un área que no conozcas.'},
 ];
 
 /* ═══════════════════════════════════════
@@ -650,9 +2374,9 @@ function buildContent(){
     <div class="ctx-c">
       <h3>${ct.title}</h3>
       <p class="ctx-desc">${ct.desc}</p>
-      <ul class="ctx-bullets">
+      ${ct.items.length?`<ul class="ctx-bullets">
         ${ct.items.map(it=>`<li><div class="ctx-bullet-dot"></div><span>${it}</span></li>`).join('')}
-      </ul>
+      </ul>`:''}
     </div>`).join('');
 
   const blocksHtml=c.blocks.map((b,bi)=>buildBlock(b,bi,bi===0)).join('');
@@ -676,15 +2400,15 @@ function buildContent(){
 
   <div class="ctx-grid">
     <div class="ctx-c dark" style="background:${ac};">
-      <h3>Key Financials</h3>
+      <h3>Los datos</h3>
       <div class="kpi-row">${kpiHtml}</div>
     </div>
     ${ctxHtml}
   </div>
 
-  <div class="instruction" style="margin:0 52px 24px;">
+  <div class="instruction">
     <span style="font-size:18px;flex-shrink:0;">📋</span>
-    <p><strong>Instrucciones:</strong> Responde todas las preguntas de cada bloque y pulsa "Enviar bloque" para ver los resultados y desbloquear el siguiente. Razona antes de seleccionar — el objetivo es el proceso de pensamiento, no acertar de memoria.</p>
+    <p><strong>Instrucciones:</strong> Responde todas las preguntas de cada bloque y pulsa "Enviar bloque" para ver los resultados y desbloquear el siguiente. Ten a mano papel y calculadora. Si se acaba el tiempo, puedes seguir, pero en una entrevista no podrías.</p>
   </div>
 
   <div class="blocks-wrap">${blocksHtml}</div>`;
@@ -718,7 +2442,7 @@ function buildQ(q,bi,qi){
   const L=['A','B','C','D'];
   return `
   <div class="mcq-wrap" id="mw${bi}-${qi}">
-    <div class="mcq-num">Pregunta ${qi+1} de ${CUR.blocks[bi].qs.length}</div>
+    <div class="mcq-num">Pregunta ${bi*4+qi+1} de 20</div>
     <div class="mcq-q">${q.q}</div>
     <div class="mcq-opts">
       ${q.opts.map((o,oi)=>`
@@ -806,6 +2530,7 @@ function showScoring(){
       <div class="score-completed-tag">✓ Caso completado · ${CUR.label}</div>
       <div class="score-rank-label">Tu nivel de seniority</div>
       <div class="score-rank-name">${rank.name}</div>
+      <p class="score-msg">${rank.msg}</p>
 
       <div class="score-arc-row">
         <div class="score-arc-box">
@@ -842,7 +2567,9 @@ function showScoring(){
         <button class="act-btn secondary" onclick="goHome()">← Volver al hub</button>
       </div>
     </div>
-  </div>`;
+  </div>
+  <p class="score-note">El nivel es orientativo: mide este test, no tu carrera.</p>
+  <section class="cta"><div><h2 class="cta-h">De 0 a Banca de Inversión</h2><p class="cta-p">Tres mentorías 1:1, cinco sesiones formativas, entrevistas con profesionales de cada área y casos corregidos a mano. Seis semanas, diez plazas.</p></div><a class="submit-btn cta-a" href="https://cal.com/hector-mohedano" target="_blank" rel="noopener">Ver plazas →</a></section>`;
 
   document.getElementById('scoringArea').classList.add('show');
   setTimeout(()=>document.getElementById('scoringArea').scrollIntoView({behavior:'smooth'}),100);
