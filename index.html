@@ -2327,7 +2327,7 @@ function openCase(id){
   if(timerIv){clearInterval(timerIv);timerIv=null;}
   document.getElementById('timerBtn').textContent='Iniciar';
   renderTimer();
-  document.getElementById('caseNavLbl').textContent=CUR.label;
+  document.getElementById('caseNavLbl').innerHTML=CUR.label;
   answers=CUR.blocks.map(b=>b.qs.map(()=>null));
   locked=CUR.blocks.map(()=>false);
   totalRight=0; totalQ=0; doneBlocks=0;
