@@ -2687,7 +2687,7 @@ function renderTimer(){
 }
 
 /* ═══ REGISTRO, RESULTADOS Y CREDENCIAL ═══ */
-const HOJA='', APROBADO=10;
+const HOJA='https://script.google.com/macros/s/AKfycbyhrIPQBHhADS3L32sx7aqoob1MEZJr9KOEjL0cDLwUS_XQcvUNUimag0Lr6xJZNDGOcQ/exec', APROBADO=10;
 const lee=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 const guarda=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let alumno=lee('ib-alumno',null), inicioCaso=0, cola=lee('ib-cola',[]), enviando=false;
