@@ -2721,6 +2721,13 @@ function cierraCaso(rank,pct){
   const cv=c.querySelector('canvas'), listo=pintaCred(cv,rank.name,id);
   c.querySelector('button').onclick=async()=>{await listo;const a=document.createElement('a');a.href=URL.createObjectURL(aPDF(cv));a.download='Credencial '+CUR.id.toUpperCase()+' - '+alumno.nombre.replace(/[^\p{L}\d -]/gu,'')+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);};
 }
+const CREDS={
+  ma:['Valoración y estructura de una adquisición','Valoración por múltiplos y DCF','Análisis de sinergias','Financiación y rating','Due diligence y contrato'],
+  dcm:['Estructuración de un bono high yield','Ratios de crédito','Precio y diferencial','Covenants y documentación','Riesgo de refinanciación'],
+  ecm:['Valoración y ejecución de una salida a bolsa','Valoración por múltiplos','Estructura de la oferta y dilución','Greenshoe y lock-up','Libro de órdenes'],
+  coverage:['Estrategia y refinanciación corporativa','Análisis de deuda y liquidez','Valoración relativa','Rentabilidad de la relación','Conflictos e información privilegiada'],
+  syndicate:['Precio y asignación de una emisión de bonos','Valor justo y prima de emisión','Libro de órdenes','Asignación a inversores','Evolución en el secundario'],
+  st:['Gestión de riesgo y cobertura en renta fija','DV01 y cobertura con futuros','Riesgo de crédito','Opciones y divisa','Límites y conducta de mercado']};
 async function pintaCred(cv,nivel,id){
   const x=cv.getContext('2d'), caso=CUR, bien=totalRight, F='Carlito,Calibri,sans-serif';
   const im=new Image(); im.src='IMG_0548.jpeg';
@@ -2736,13 +2743,14 @@ async function pintaCred(cv,nivel,id){
   t(alumno.nombre,L,440,130,'#0f2747',1,W);
   x.fillStyle='#c8a45c';x.fillRect(L,500,W,6);
   t('ha superado el caso práctico de '+caso.eyebrow.split(' · ')[1].replace('&amp;','&'),L,620,56,'#3a3d42',0,W);
-  t(caso.title,L,730,84,'#0f2747',1,W);
+  t(CREDS[caso.id][0],L,725,72,'#0f2747',1,W);
   x.fillStyle='#0f2747';x.fillRect(L,880,W,70);
   const fecha=new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
   [['Resultado',bien+' de 20'],['Nivel',nivel],['Fecha',fecha]].forEach((r,i)=>{const X=L+30+i*450;t(r[0],X,928,40,'#fff',1);t(r[1],X,1040,54,'#0f2747',1,i===2?470:420)});
   x.fillStyle='#d8d5cc';x.fillRect(L,1090,W,3);
-  t('Héctor Mohedano',L,1400,58,'#0f2747',1);t('Autor de los casos',L,1460,42,'#3a3d42');
-  t('Credencial '+id,L,1590,36,'#63656a');t('Ejercicio formativo de autoevaluación. No es un título oficial.',L,1640,36,'#63656a');
+  t('Competencias evaluadas',L,1210,44,'#8a6420',1);
+  CREDS[caso.id].slice(1).forEach((s,i)=>{const X=L+(i%2)*720,Y=1290+(i>>1)*76;x.fillStyle='#c8a45c';x.fillRect(X,Y-22,14,14);t(s,X+34,Y,42,'#3a3d42',0,650)});
+  t('Emitida por The Bankruptcy x Insider Jobs · Credencial '+id,L,1590,36,'#63656a');t('Ejercicio formativo de autoevaluación. No es un título oficial.',L,1640,36,'#63656a');
 }
 function aPDF(cv){
   const jpg=Uint8Array.from(atob(cv.toDataURL('image/jpeg',.93).split(',')[1]),c=>c.charCodeAt(0)), E=new TextEncoder(), P=[], pos=[]; let n=0;
